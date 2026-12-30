@@ -1,0 +1,63 @@
+from pathlib import Path
+import numpy as np,runpy,json
+here=Path(__file__).resolve().parent
+src=runpy.run_path(str(here.parent/'233/run.py'))
+L=4096
+def d2(x,c):return (x*x).sum(1)[:,None]+(c*c).sum(1)-2*(x@c.T)
+def fit(V,k,w=None):
+    x=V.reshape(len(V),-1)
+    if w is None:w=np.ones(len(x))
+    c=[x[w.argmax()]];d=np.full(len(x),np.inf)
+    for i in range(k-1):
+        d=np.minimum(d,((x-c[-1])**2).sum(1));c.append(x[d.argmax()])
+    c=np.array(c)
+    for _ in range(12):
+        z=d2(x,c).argmin(1)
+        for i in range(k):
+            mask=z==i
+            if w[mask].sum():c[i]=w[mask]@x[mask]/w[mask].sum()
+    return c.reshape((k,)+V.shape[1:]),d2(x,c).argmin(1)
+def assign(V,C):return d2(V.reshape(len(V),-1),C.reshape(len(C),-1)).argmin(1)
+def run(seed,j,P):
+    rng=np.random.default_rng([seed,j]);n=len(P);s=rng.permutation(n);P=P[s][:,:,s]
+    C,_=src['sample'](P,rng);B=src['estimate'](C)[0];prior=C.sum((1,2))/C.sum()
+    N=2*L+4;X=np.empty(N+1,int);X[0]=rng.integers(n);a=rng.integers(2,size=N)
+    b=np.empty((N,8),int);post=np.zeros((N,n));p=prior
+    for i in range(N):
+        x=X[i];t=rng.choice(n-1,7,replace=False);t+=t>=x;b[i]=rng.permutation(np.r_[t,x])
+        v=p[b[i]]
+        if not v.sum():v=prior[b[i]]
+        post[i,b[i]]=v/v.sum()
+        p=post[i,b[i]]@B[b[i],a[i]]
+        X[i+1]=rng.choice(n,p=P[x,a[i]])
+    def predict(x):return (x@B.reshape(n,-1)).reshape(-1,2,n)
+    Z=post[:2*L];A=predict(Z);D=np.linalg.matrix_power(B.mean(1),3)
+    F=A@D;U=B[Z.argmax(1)]@D;S,h=fit(A[:L],8);short=assign(A[L:],S)
+    R,lookup=fit(S@D,4,np.bincount(h,minlength=8))
+    Q={'full':(F[L:],None),'first':((S@D)[short],short),'repeat':(R[lookup[short]],lookup[short])}
+    for name,V in [('direct',F),('mode',U),('belief',Z)]:
+        centers,_=fit(V[:L],4);z=assign(V[L:],centers)
+        if name=='belief':centers=predict(centers)@D
+        Q[name]=(centers[z],z)
+    Q['mean']=(np.broadcast_to(F[:L].mean(0),F[L:].shape),np.zeros(L,int))
+    y=rng.random((n,32));true=P@np.linalg.matrix_power(P.mean(1),3)@y
+    I=np.arange(L,2*L);J=np.arange(L);best=true[X[I]].max(1)
+    def loss(v,h):
+        q=v[J,a[I]];return ((q*q).sum(1)+1-2*q[J,X[I+h]]).mean()
+    M={};examples=[0,1,2,3]
+    for k,(q,z) in Q.items():
+        assert np.allclose(q.sum(2),1)
+        values=q@y;act=values.argmax(1);chosen=true[X[I,None],act,np.arange(32)]
+        gap=best-chosen;assert gap.min()>-1e-10
+        m=dict(loss=loss(q,4),regret=gap.mean(),dist=((q-F[L:])**2).sum(2).mean(),used=len(np.unique(z)) if z is not None else None,values=values[examples,:,0],codes=z[examples] if z is not None else None,prob=q[examples,a[I[examples]]])
+        if k in ('first','full'):
+            v=A[L:] if k=='full' else S[short]
+            m.update(early=loss(v,1),earlyProb=v[examples,a[I[examples]]])
+        M[k]=m
+    def better(k,l,b,r):return M[k]['loss']+b<=M[l]['loss'] and M[k]['regret']+r<=M[l]['regret']
+    T=I[examples]
+    return dict(models=M,useful=bool(better('direct','mode',.005,.002)),reuse=bool(better('repeat','direct',-.005,-.002) and better('repeat','mean',.005,.002)),cases=dict(candidates=b[T],posterior=post[T[:,None],b[T]],action=a[T],state=X[T],one=X[T+1],four=X[T+4],truth=true[X[T],:,0],goal=y[:,0]),lookup=lookup)
+if __name__=='__main__':
+    worlds=list(src['base']['worlds']())
+    rows=[dict(seed=i,**{name:run(i,j,P) for j,(name,P,g) in enumerate(worlds)}) for i in range(15300,15320)]
+    (here/'results.json').write_text(json.dumps(rows,default=lambda x:x.tolist(),allow_nan=False))

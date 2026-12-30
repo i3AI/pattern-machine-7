@@ -1,0 +1,11 @@
+const $=id=>document.getElementById(id)
+function options(id,a){$(id).innerHTML=a.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');$(id).value='0'}
+const table=(head,body)=>'<div class="scroll"><table><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table></div>';
+const R=DATA.rows,W=['ring','stock','register','dial'],f=x=>x.toFixed(5),pair=x=>x.map(f).join(' / ')
+options('world',W);options('item',R.map(x=>x.seed));options('step',[1,2,3]);options('delay',['Next name','Fourth name'])
+function draw(){
+let w=W[+$('world').value],r=R[+$('item').value][w],i=+$('step').value,a=r.a[i],M=Object.entries(r.models),avg=(k,fn)=>R.reduce((s,x)=>s+fn(x[w].models[k]),0)/R.length,h=+$('delay').value,prop=h?'four':'one',y=h?r.later[i]:r.next[i]
+$('demo').innerHTML='<p>Display '+r.obs[i].join(', ')+'. Recorded button '+('AB'[a])+'. True current name '+r.state[i]+', next name '+r.next[i]+', fourth name '+r.later[i]+'.</p>'+table(['Belief source','Probabilities in display order'],Object.entries(r.beliefs).map(([k,v])=>[k,v[i].map(f).join(' · ')]))+'<p>Probability assigned to the selected outcome. Button choices always use the fourth-step reward.</p><svg width="100%" viewBox="0 0 630 325">'+M.map(([k,m],j)=>'<text x="3" y="'+(j*32+22)+'">'+k+'</text><rect x="177" y="'+(j*32+4)+'" height="23" width="'+(330*m[prop][i][a][y])+'" fill="#55b999"/><text x="520" y="'+(j*32+22)+'">'+f(m[prop][i][a][y])+'</text>').join('')+'</svg>'+table(['Model','Message','Reward A / B','Pick','Actual A / B'],M.map(([k,m])=>[k,m.codes?String(m.codes[i]):'All',pair(m.values[i]),m.values[i][1]>m.values[i][0]?'B':'A',pair(r.true[i])]))+'<details><summary>Reward and both forecasts by name at the selected delay</summary>'+table(['Name','Reward at step four',...M.map(x=>x[0])],r.goal.map((x,j)=>[j,f(x),...M.map(([k,m])=>pair(m[prop][i].map(v=>v[j])))]))+'</details>'
+$('stats').innerHTML=table(['Model','Next loss','Fourth loss','Lost reward','Next distance','Fourth distance','Calibration error'],M.map(([k,m])=>[k,...['early','loss','regret','error1','error4','cal'].map(v=>f(avg(k,x=>x[v])))]))
+}
+for(let id of ['world','item','step','delay'])$(id).onchange=draw;draw()

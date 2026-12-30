@@ -1,0 +1,3 @@
+First execution, excluded before examining scores. A new snapshot refers to the same array as the current rolling fit. Identity by object gave the new snapshot the rolling error history for one decision. Corrected the identity to use the role in the candidate list for zero and rolling. No protocol or thresholds changed.
+
+Second execution in shared/ also excluded before inspecting scores. The audit found 1251 decisions with a shared object between the two storage controls. Scores on identical immutable maps are still genuine past forecasts but the snapshot could give a newly admitted rule earlier eligibility. Namespace keys separately for each store and verify the two versions cannot share credit.

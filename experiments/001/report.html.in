@@ -1,0 +1,71 @@
+<section id="objectives"><div class="kicker">01 / Objectives</div><h2>Can the network keep the movement rule and ignore the paint?</h2><p>Test whether a network can keep the information that predicts motion while ignoring changes in paint. Then check whether limiting its internal message to four possible values helps it do that. Finally, remove the evidence of movement and check whether the network recognizes when it can only guess.</p></section>
+<section id="setup"><div class="kicker">02 / Setup</div><div id="lab"></div>
+
+<h2>What the network has to work out</h2>
+<div class="split"><div>
+<p>In this simulation a cart is a square of 25 colored pixels. The arrangement of light and dark pixels is its <b>surface pattern</b>. A cart can have any of four movement rules. For the same gentle push, it moves one, two, three or four spaces. We call this number its <b>gain</b>.</p>
+<p>A push is a command. Its sign tells the direction, and its size tells the strength. So +1 means one unit to the right and −2 means double strength to the left. Distance scales directly with strength.</p>
+</div><div class="panel"><b>Example · A cart with gain 3</b>
+<ol><li>Push once to the right. The cart moves three spaces. The network gets a picture before and after.</li>
+<li>Put the cart back at position 8. Now ask about a push twice as strong to the right.</li>
+<li>The correct prediction is <b>position 14</b>. Start at 8 and add 2 × 3 spaces.</li></ol>
+<small>The network learns from examples. We never give it the gain or the multiplication rule.</small></div></div>
+<h3>Why change the paint?</h3>
+<p>Two carts can look identical and move different distances. Two carts with different patterns can move exactly alike. For this prediction, a useful summary should preserve the movement rule and ignore the paint. This is a simple example of <b>predictive coarse-graining</b>.</p>
+<h3>How much information must the network keep?</h3>
+<p>We trained two versions of the same neural network. In each, one part summarizes the first push. The other part gets only that summary and the second command. It assigns a probability to each of 17 possible landing positions, numbered 0 to 16.</p>
+<ul><li><b>Continuous</b> passes two numbers between −1 and +1. Each can take many decimal values.</li>
+<li><b>Two bits</b> passes two yes/no answers. A bit is a single 0 or 1. Two bits can send only four messages, 00, 01, 10 and 11. That is just enough for four movement rules if the network learns to use one message for each.</li></ul>
+<h3>How we tested learning</h3><p>We used 32 paint patterns for practice. Each appeared with three of the four movement rules. Then we tested the missing pairings and 16 entirely new patterns. Both networks saw exactly the same examples in each of five runs. We counted exact landing positions and checked whether carts that moved alike had similar internal messages.</p><h3>Try a prediction</h3>
+<p>Change the paint pattern and watch the predictions below. Then change the movement rule while keeping the paint the same. Each training run uses a different random starting point for the network weights and a different set of paint patterns. The <b>seed</b> identifies the run.</p>
+<div class="panel">
+<div class="controls">
+<label>Training seed<select id="seed"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<label>Paint pattern<select id="texture"></select></label>
+<label>Spaces per unit (gain)<select id="gain"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+<label>First push<select id="probe"><option value="-1">−1</option><option value="1" selected>+1</option></select></label>
+<label>Second push<select id="query"><option value="0">−2</option><option value="1">−1</option><option value="2">+1</option><option value="3" selected>+2</option></select></label>
+<label>Evidence<select id="blind"><option value="0">Show both pictures</option><option value="1">Hide motion by repeating picture 1</option></select></label>
+</div>
+<div class="split">
+<figure><svg id="trial" viewBox="0 0 520 293" role="img" aria-label="Two observed frames and true landing sensor"></svg>
+<figcaption>The bottom track shows the true outcome. Only the two frames and pushes reach the models. The network receives no label for the gain or paint pattern.</figcaption></figure>
+<figure><div class="legend"><b>Predicted probability</b><span class="dot">Continuous</span><span class="dot b">Two bits</span></div>
+<svg id="forecast" viewBox="0 0 500 235" role="img" aria-label="Probability across 17 landing sensors"></svg>
+<figcaption id="truth"></figcaption></figure></div>
+<div id="live" aria-live="polite"></div>
+<details><summary>All 17 output probabilities for this trial</summary><div id="full-output"></div></details><div class="controls"><button id="fail">Try the failed run (seed 0)</button><button id="missing">Remove motion evidence</button><button id="reset">Reset trial</button></div>
+<small>These predictions come from the ten trained networks. A code is the actual message passed between the two parts of a network. Paint pattern numbers are specific to a run.</small>
+</div></div></section>
+<section id="results"><div class="kicker">03 / Specific findings</div>
+<h2>Two bits were enough in four runs</h2>
+<p>Each version practiced on the same 128,000 examples per run. On new paint patterns the continuous version predicted the exact position 94.30% of the time. The two-bit version scored 94.53%. This small difference varied from run to run. There was no clear winner.</p><p>Accuracy counts correct answers. Log loss also measures confidence. It penalizes a confident mistake more heavily than an uncertain one. Lower is better. A batch is a group of 64 examples the network processes before updating its weights.</p>
+<div class="scroll"><table><tr><th>Test · average over five runs</th><th>Two decimal numbers</th><th>Two bits</th></tr>
+<tr><td>Correct position, new paint</td><td>94.30%</td><td>94.53%</td></tr>
+<tr><td>Correct position, familiar paint with a new movement rule</td><td>94.69%</td><td>93.75%</td></tr>
+<tr><td>Message closer to a cart with the same motion than to one with the same paint</td><td>98.37%</td><td>97.86%</td></tr>
+<tr><td>Correct position when we hid the motion</td><td>25%</td><td>25%</td></tr></table></div>
+<p><b>Both were overconfident when the motion was hidden.</b> We replaced the second picture with a copy of the first. Each of four possible answers then deserved 25% probability. Giving those odds would produce a log loss of 1.386. The two networks scored 11.249 and 8.429. Both put far too little probability on possible answers. They had never practiced with repeated pictures.</p>
+<div class="controls"><label>Compare results<select id="metric"><option value="new">New paint patterns</option><option value="held">New combinations of familiar paint and gain</option><option value="seen">Combinations used in training</option><option value="triplet">Behavioral grouping</option><option value="opposite_probe_triplet">Grouping across opposite pushes</option><option value="blind">No motion accuracy</option><option value="blindLoss">No motion log loss</option><option value="newLoss">Log loss on new paint patterns</option></select></label>
+<span class="dot">Continuous</span><span class="dot b">Two bits</span></div>
+<div class="split">
+<div><div id="scores"></div><figcaption id="definition"></figcaption></div>
+<figure class="panel"><b>Learning over time</b><div class="controls"><label>Training runs<select id="curve"><option value="all">Five-seed mean</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Score<select id="score"><option>Accuracy</option><option>Log loss</option></select></label></div>
+<svg id="plot" viewBox="0 0 490 250" role="img" aria-label="Training curve by batch"></svg>
+<div id="curveValue" class="note callout"></div><figcaption>Each point averages 200 batches, scored before each update. These are training-stream scores. Focus a point or hover to see its value.</figcaption></figure></div>
+<p class="note">The two-bit model won twice, tied twice and lost once on new textures. Its mean advantage of 0.23 percentage points fell short of the five-point, four-win criterion. Each run tested 512 combinations of new paint patterns, movement rules and pushes. These combinations reuse the same carts. Only the five runs are independent.</p>
+</section>
+<section><div class="split">
+<div><h2>When four behaviors become three</h2>
+<p>Each row counts messages for one movement rule across 16 new paint patterns and two first pushes. A high grouping score means carts that move alike usually receive more similar messages than carts that look alike. A separate column for each gain would preserve all four behaviors. Code assignments can change between runs.</p>
+<p id="explain" class="callout"></p>
+<button id="inspect">Inspect this seed in the trial ↑</button></div>
+<div class="panel"><label>Two-bit training run<select id="matrixSeed"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label><div id="matrix"></div>
+<figcaption>Dark cells indicate frequent assignments. Each row sums to 32. In seed 0, gains 3 and 4 share a code despite a grouping score above 90%.</figcaption></div></div></section>
+<section id="lessons"><div class="kicker">04 / What we learned</div><h2>New paint caused little trouble. Missing evidence did.</h2>
+<p>Both networks usually predicted motion across different paint patterns. Restricting the message to four values gave no clear advantage. In one run it erased the distinction between carts that moved three and four spaces. A high average grouping score can hide a specific failure.</p>
+<p>There is a simpler explanation for the high accuracy. Every cart started at the center, so reading the final position alone was enough. This experiment cannot establish that the network compared the two pictures.</p>
+<p>For Pattern Machine, the lesson is that a useful summary must preserve both the differences that matter and the uncertainty that remains. These networks learned a single prediction task. We have yet to show that the same process can build higher levels of abstraction.</p></section>
+<section id="next"><div class="kicker">05 / Next steps</div><h2>What to test next</h2><ol><li><a href="../002/report.html">Change the starting point.</a> Compare networks trained with both pictures against ones given only the last picture. This rules out the simplest shortcut.</li>
+<li><a href="../003/report.html">Train with missing pictures.</a> Check whether the same learner can be precise when it has evidence and uncertain when it lacks evidence.</li>
+<li>Vary the number of movement rules separately from the size of the message. Four available messages happened to match the four rules here.</li></ol></section>

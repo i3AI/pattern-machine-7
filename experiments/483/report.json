@@ -1,0 +1,1 @@
+{"title":"Can a slower forecast help fill two missing readings?","date":"28 Dec 2026","summary":"Slow feedback helped track motion. On Python code, mixing up the order of the bytes made forecasts more accurate.","metric":"Fraction of 20 runs","preview":[{"label":"History benefit","path":["history"]},{"label":"All checks","path":["passed"]}]}

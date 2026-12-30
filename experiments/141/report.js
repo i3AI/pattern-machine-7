@@ -1,0 +1,12 @@
+const $=id=>document.getElementById(id)
+function options(id,a){$(id).innerHTML=a.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');$(id).value='0'}
+const table=(head,body)=>'<div class="scroll"><table><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table></div>';
+options('seed',DATA.rows.map(r=>r.seed));$('item').value='0';
+const names={unsplit:'Unsplit',color:'Color',ordinary:'Class',surprise:'Deviation',given:'Given'},act=x=>x?'Pulse':'Wait';
+function draw(){
+let r=DATA.rows[$('seed').value],n=$('mode').value,b=r,d=b[n],i=+$('item').value,q=b.test[i],y=+$('goal').value,match=p=>p.reduce((s,v,j)=>s+(r.classes[j]===y?v:0),0).toFixed(3);
+$('demo').innerHTML='<svg viewBox="0 0 570 156" width="100%">'+[...d.practice,q].map((row,j)=>'<text x="2" y="'+(j*52+29)+'">'+(j<2?'Practice '+(j+1):'Test')+'</text>'+row.map((x,k)=>'<g transform="translate('+(110+k*68)+','+(j*52+3)+')"><rect width="60" height="40" rx="4" fill="hsl('+(x*137%360)+',62%,'+(35+15*(x%3))+'%)" stroke="'+(b.pos.includes(k)?'black':'none')+'" stroke-width="3"/><text x="30" y="26" text-anchor="middle" fill="white">'+x+'</text></g>').join('')+(j<2?'<text x="460" y="'+(j*52+29)+'">Output '+d.observed[j]+'</text>':'')).join('')+'</svg><p>Deviation labels '+q.map(x=>d.models.surprise.code[x]).join('')+' · simulator labels '+q.map(x=>b.h[x]).join('')+' · '+'ordinary predictions '+d.expected.join(' and ')+' · observed classes '+d.observed.map(x=>r.code[x]).join(' and ')+'. Best decision '+act(d.optimal[i][y])+'.</p>'+table(['Method','Split used','Row','Wait','Pulse','Decision'],Object.entries(names).map(([k,l])=>[l,d.models[k].use?'Yes':'No',d.models[k].inputs[i],match(d.passive[i]),match(d.models[k].outputs[i]),act(d.models[k].act[i][y])]))+'<details><summary>All 16 output probabilities</summary>'+table(['Method',...r.classes.map((_,j)=>j)],[['Ordinary',...d.passive[i].map(x=>x.toFixed(3))],['Pulse truth',...d.truth[i].map(x=>x.toFixed(3))],...Object.entries(names).map(([k,l])=>[l,...d.models[k].outputs[i].map(x=>x.toFixed(3))])])+'</details>';
+$('stats').innerHTML=table(['Method','Agreement','Local','Total variation','Regret'],Object.entries(names).map(([k,l])=>[l,...['agreement','local','tv','regret'].map(t=>d.models[k][t]==null?'—':(DATA.rows.reduce((s,x)=>s+x[n].models[k][t],0)/DATA.rows.length).toFixed(5))]));
+}
+for(let id of ['seed','mode','goal'])$(id).onchange=draw;
+$('item').oninput=draw;draw();

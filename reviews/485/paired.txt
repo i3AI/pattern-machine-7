@@ -1,0 +1,30 @@
+484 Local vs Average immediate motion          46.24 [ 43.39,  49.21] 20/20 positive
+484 Forecast 4 vs Constant motion              28.21 [ 21.79,  33.84] 19/20 positive
+484 Forecast 4 vs History 4 motion             24.86 [ 22.05,  27.66] 20/20 positive
+484 Forecast 4 vs Full history motion          29.96 [ 26.16,  33.66] 20/20 positive
+484 Local vs Average immediate code            11.02 [  7.88,  14.54] 20/20 positive
+484 Forecast 4 vs Constant code                18.95 [ 16.07,  22.22] 20/20 positive
+484 Forecast 4 vs History 4 code                4.96 [  3.34,   6.58] 19/20 positive
+484 Forecast 4 vs Full history code             1.01 [ -0.77,   2.79] 12/20 positive
+483 corrected vs Fast motion                    9.26 [  7.95,  10.53] 20/20 positive
+483 corrected vs Late motion                    2.42 [  2.13,   2.71] 20/20 positive
+483 corrected vs Flat motion                  -28.82 [-30.95, -26.63]  0/20 positive
+483 corrected vs Current motion                37.29 [ 35.82,  38.64] 20/20 positive
+483 ordered advantage pp motion                41.23 [ 39.72,  42.70] 20/20 positive
+483 corrected vs Fast code                      7.68 [  6.70,   8.69] 20/20 positive
+483 corrected vs Late code                      0.21 [  0.09,   0.31] 15/20 positive
+483 corrected vs Flat code                      7.08 [  6.46,   7.72] 20/20 positive
+483 corrected vs Current code                  -2.12 [ -2.88,  -1.41]  3/20 positive
+483 ordered advantage pp code                  -3.09 [ -4.17,  -1.96]  3/20 positive
+485 corrected vs Late motion                    0.40 [  0.18,   0.64] 16/20 positive
+485 corrected vs Broken motion                  2.00 [  1.61,   2.39] 20/20 positive
+485 corrected vs Pair motion                    1.02 [  0.58,   1.45] 16/20 positive
+485 corrected vs Flat motion                  -27.50 [-29.50, -25.42]  0/20 positive
+485 corrected vs Current motion                37.94 [ 36.52,  39.25] 20/20 positive
+485 ordered advantage pp motion                42.79 [ 41.39,  44.14] 20/20 positive
+485 corrected vs Late code                      0.70 [  0.45,   0.97] 18/20 positive
+485 corrected vs Broken code                    4.28 [  3.71,   4.90] 20/20 positive
+485 corrected vs Pair code                      4.69 [  4.09,   5.34] 20/20 positive
+485 corrected vs Flat code                     11.45 [ 10.79,  12.14] 20/20 positive
+485 corrected vs Current code                   2.68 [  1.92,   3.49] 19/20 positive
+485 ordered advantage pp code                   2.59 [  1.34,   4.00] 17/20 positive

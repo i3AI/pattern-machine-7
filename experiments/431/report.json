@@ -1,0 +1,1 @@
+{"title":"Can changes in a motor’s response reveal which readings belong together?","date":"28 Dec 2026","summary":"A learner using command and reading pairs recovered useful coordinates in every run. Readings alone were insufficient.","metric":"Fraction of 20 runs","preview":[{"label":"Prediction requirements","path":["passes"]},{"label":"Recovered directions","path":["pure"]}]}

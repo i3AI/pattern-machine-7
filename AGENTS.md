@@ -1,0 +1,21 @@
+# PM7 research workflow
+
+For each completed experiment, in order:
+
+1. Review the raw results, controls, failed seeds and implementation against the frozen criteria. Check that the reported evidence is reproducible.
+2. Reread GUIDE.md in full. Interpret the results against the larger project goals and identify the strongest simpler explanation.
+3. Before choosing or running the next experiment, record a fresh goal check in EVIDENCE.md. Compare cumulative evidence to the founding goal. Identify what the same running implementation gained, what remains supplied, the strongest simpler explanation, and what to close. Only then rank next problems, list candidate approaches and discriminating experiments, and explain why this choice advances the goal and what each outcome changes. Do this after every experiment, including failures.
+4. Write the next experiment's PROTOCOL.md before running it. Include inputs, targets, controls, evaluation splits, budgets, scaling, falsification and decision criteria. Run it as part of the research cycle while the research task is active. Preserve prior results. Do not silently change criteria or publish externally.
+5. For each experiment create an illustrated interactive report and rebuild index.html per reports/README.md. Start with a concrete question. Explain the world, what the learner sees, what it must predict, and why we care before giving results. Define every term and baseline before use. Include an example, failure case, limits and next decision. Label illustration versus measurement. Use five clearly labeled sections in order: objectives, setup, specific findings, what we learned and next steps. Verify calculations, controls and local links.
+
+Every report also needs an architecture diagram and example input–output pairs from each trained model. Explain the path from observations through learned and supplied computations to predictions. Show the actual model output and correct target. Link both panels from the report navigation.
+
+Before choosing a follow-up, name the GUIDE claim it tests, the strongest simpler explanation and the research decision each outcome changes. Close a line of experiments when that decision is clear. A higher score alone is insufficient reason for a follow-up.
+
+## Research goal and guardrails
+
+The goal of Pattern Machine is to discover a general, biologically inspired computational mechanism that, repeated across interconnected units operating at different spatiotemporal scales, continuously learns from experience and gives rise to increasingly sophisticated cognition. After every experiment, reread the GUIDE, assess cumulative progress toward this goal, and independently determine the most promising next step, unconstrained by the direction of recent experiments. Prioritize developing a common architecture that accumulates capabilities, generalizes across domains, discovers abstractions autonomously, and integrates bottom-up evidence with top-down predictions. Treat specialized solutions as informative comparisons, and judge the general mechanism primarily by its generality, scalability, adaptability, and emergent capabilities. Pursue an experiment only if its possible outcomes materially advance an architectural decision, resolve a fundamental uncertainty, or demonstrate a new capability. Avoid benchmark optimization, incremental variations, rediscovery of established results, and locally interesting investigations with limited strategic value. Regularly challenge the research direction itself, abandon unproductive branches, and ask whether, given everything learned so far, this is still the best path toward the original ambition. Continue work as long as progress can be made.
+
+At each review, name the capability gained or lost by the shared implementation. Every five experiments, reassess the direction from the founding goal and cumulative evidence, including which branches to close. Keep changes to the common unit reproducible by preserving its versions.
+
+During each goal check, check for relevant new findings in the sibling PM8, Eikonal and PM6 project logs. Cite the specific result when it changes an assumption, control or research decision. Distinguish their reported results from independently reproduced PM7 evidence.

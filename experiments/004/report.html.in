@@ -1,0 +1,22 @@
+<section id="objectives"><div class="kicker">01 / Objectives</div><h2>Which part of the problem is hard to learn?</h2><p>Find out why the networks so rarely met all prediction criteria in Experiment 003. Is it difficult to measure movement from pictures, to ignore irrelevant details, or to express uncertainty in the message?</p></section>
+<section id="setup"><div class="kicker">02 / Setup</div>
+<h2>Two ways to simplify the problem</h2>
+<p>A toy cart travels one, two, three or four spaces after a gentle push. Its starting point is random. With pictures taken before and after, you can measure the distance. The final picture alone gives no information about how far it traveled.</p>
+<p>Each network summarizes what happened, then predicts where the cart will land after a new push from a known starting point. We trained separate networks for each combination of the choices below. All received a signal when the first picture was missing.</p>
+<div class="panel"><div class="controls">
+<label>When both pictures exist<select id="full"><option>Give both pictures</option><option>Give exact movement instead</option></select></label>
+<label>When the first picture is missing<select id="missing"><option>Keep final picture</option><option>Remove final picture too</option></select></label>
+</div>
+<svg id="example" viewBox="0 0 700 150" aria-label="Example of the data passed to the network in each condition" role="img"></svg>
+<p class="note">Illustration of the input changes. When we supply movement, a program aligns the pictures and passes the signed distance to the network. On incomplete trials there is no distance to supply.</p>
+</div></section>
+<section id="results"><div class="kicker">03 / Specific findings</div><div class="scroll"><table><tr><th>Training inputs</th><th>Two numbers · runs passing</th><th>Three bits · runs passing</th></tr><tr><td>Original pictures</td><td>2/5</td><td>1/5</td></tr><tr><td>Remove lone picture</td><td>2/5</td><td>0/5</td></tr><tr><td>Supply exact movement</td><td>5/5</td><td>1/5</td></tr><tr><td>Both changes</td><td>0/5</td><td>1/5</td></tr></table></div>
+<p>With exact movement, the two-number model predicted the correct position every time on complete trials under both treatments. On incomplete trials, removing the lone picture raised the average probability error from 6.80% to 15.96%.</p><h2>Did the network learn both jobs?</h2>
+<p>One version sends a message of two decimal numbers. Another sends three bits, each a 0 or 1, allowing eight different messages. The table shows how far the predictions were from ideal. Each percentage is the share of probability we would have to move between answers to make the forecast correct. This is called <b>total variation distance</b>. Lower is better.</p>
+<p>With both pictures, the right answer should get 100% probability. With one missing, the four possible answers should each get 25%. A run passes if it picks the right position at least 95% of the time on complete examples and the average errors are at most 5% on complete examples and 10% on incomplete examples.</p>
+<div class="controls"><label>Message format<select id="model"><option value="continuous">Two decimal numbers</option><option value="three">Three bits</option></select></label></div>
+<div id="stats" aria-live="polite"></div>
+<div class="scroll" id="scores"></div>
+<a href="#top">Change the inputs ↑</a></section>
+<section id="lessons"><div class="kicker">04 / What we learned</div><h2>The two changes interacted</h2><p>Supplying exact motion helped the two-number model only when the lone picture remained on incomplete trials. Removing that picture also changes the scale and variety of training inputs. There is no reason to infer that it contains a hidden answer. A change in training dynamics could explain the result.</p><p>The three-bit model failed frequently even when both jobs were simplified. Increasing message capacity alone has not solved the problem.</p></section>
+<section id="next"><div class="kicker">05 / Next steps</div><h2>What to test next</h2><ol><li><a href="../005/report.html">Change how the network learns from uncertain examples.</a> Compare training on a single outcome with training on past frequencies, using the original pictures.</li><li>Compare a smaller learning rate and averaging recent model weights to test whether instability explains the differences.</li></ol></section>

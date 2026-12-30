@@ -1,0 +1,7 @@
+{
+"title":"Can a learner discover which clue matters for each question?",
+"date":"27 Dec 2026",
+"summary":"Two carts share a display with four lights. One light tells us whether cart A travels a short or long distance. A different light does the same for cart B. Can a learner work out which light to use when we change the question?",
+"metric":"Probability error on new displays · lower is better",
+"preview":[{"label":"Choose one light","where":{"control":false},"path":["selector"]},{"label":"Neural network","where":{"control":false},"path":["direct"]}]
+}

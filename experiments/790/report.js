@@ -1,0 +1,22 @@
+const $=id=>document.getElementById(id)
+function options(id,a){$(id).innerHTML=a.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');$(id).value='0'}
+const table=(head,body)=>'<div class="scroll"><table><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table></div>';
+const F=x=>x.toFixed(5),V=a=>a.map(v=>v.toFixed(2)).join(' ')
+const n=id=>+$(id).value
+function bars(x){let m=Math.max(...x.map(Math.abs),.01);return '<svg viewBox="0 0 320 70" width="320" role="img" aria-label="Signed channel values"><path d="M0 35H320" stroke="gray"/>'+x.map((v,i)=>'<rect x="'+(320*i/x.length)+'" y="'+(35-Math.max(v,0)*33/m)+'" height="'+(33*Math.abs(v)/m)+'" width="'+(320/x.length-1)+'" fill="'+(v>0?'#008576':'#b85c33')+'"><title>'+v.toFixed(4)+'</title></rect>').join('')+'</svg>'}
+function signals(list){return list.map(([name,v])=>'<p><b>'+name+'</b><br>'+bars(v)+'<br>'+V(v)+'</p>').join('')}
+function compare(a,d,l){return table(['Method','Loss','Difference','95% interval','Wins for reference /12','Worst difference','World'],l.map((name,i)=>{let [m,lo,hi,w,v,k]=d[i];return [name,F(a[i]),F(m),F(lo)+' to '+F(hi),w,F(v),k]}))}
+
+options('seed',Array.from({length:12},(_,i)=>'World '+i))
+
+const R=DATA.rows,avg=a=>a[0].map((_,i)=>a.reduce((s,x)=>s+x[i],0)/a.length)
+const names=["Other","Other means","Unchanged","Known","Same","Joint"],phases=["Test handwriting","Test prose"]
+options('scene',phases);options('sample',['First query','Largest error for first method']);options('lag',names);options('region',phases)
+function draw(){
+let r=R[n('seed')],a=r.data[n('scene')][n('sample')],i=n('region'),j=n('lag'),v=R.map(x=>x.cost[i])
+let ids=x=>x.map(t=>t+1).join(', ')
+$('io').innerHTML='<p>Tick '+(a.t+1)+' · '+names[j]+' · possible channels '+ids(a.q.slice(8))+'. Unused channels '+ids(a.q.slice(4,8))+'.</p>'+table(['Inspected channel','Value'],a.a[j].map((t,k)=>[t+1,F(a.values[j][k])]))+signals([['Prediction',a.pred[j]],['Correct answer',a.true]])+'<p>Each chart scales separately.</p>'+table(['Target channel','Forecast','Actual'],a.true.map((t,k)=>[a.q[k]+1,F(a.pred[j][k]),F(t)]))+'<details><summary>How new channels connect to stored channels</summary>'+table(['New','Used','Correct'],a.mapping[j].map((v,k)=>[k+1,v+1,a.mapping[3][k]+1]))+'</details>'
+$('scores').innerHTML=compare(avg(v),DATA.stats[i],names)+table(['World',...names],v.map((w,j)=>[j,...w.map(F)]))
+}
+for(let id of ['seed','scene','sample','lag','region'])$(id).onchange=draw
+draw()

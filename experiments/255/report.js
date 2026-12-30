@@ -1,0 +1,12 @@
+const $=id=>document.getElementById(id)
+function options(id,a){$(id).innerHTML=a.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');$(id).value='0'}
+const table=(head,body)=>'<div class="scroll"><table><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table></div>';
+const R=DATA.rows,W=['ring','stock','register','dial'],f=x=>x.toFixed(5)
+options('world',W);options('item',R.map(r=>r.seed));options('step',[1,2]);options('delay',[1,2,3,4,5,6]);$('delay').value='3'
+function draw(){
+let w=W[+$('world').value],r=R[+$('item').value][w],c=r.cases,i=+$('step').value,h=+$('delay').value,M=Object.entries(r.models),pair=v=>v.map(f).join(' / '),target=c.truth[h][i],next=c.future[h][i]
+$('demo').innerHTML='<p>Names and private probabilities · '+c.candidates[i].map((x,j)=>x+' ('+f(c.posterior[i][j])+')').join(', ')+'</p><p>True name '+c.state[i]+', recorded press '+('AB'[c.action[i]])+', later name '+next+'. Bars show the probability given to that outcome. Choose selected '+r.choice+' before seeing rewards. Hindsight selected '+r.hindsight+' after testing.</p><svg width="100%" viewBox="0 0 580 260">'+M.map(([k,m],j)=>'<text x="3" y="'+(j*32+22)+'">'+k+'</text><rect x="100" y="'+(j*32+4)+'" height="23" width="'+(390*m.steps[h].prob[i][next])+'" fill="'+(r.choice===k?'#bb5832':'#55b999')+'"/><text x="500" y="'+(j*32+22)+'">'+f(m.steps[h].prob[i][next])+'</text>').join('')+'</svg>'+table(['Method','Code','Predicted reward A / B','Choice','True reward A / B'],M.map(([k,m])=>{let v=m.steps[h].values[i];return [k,m.code?m.code[i]:'All',pair(v),v[1]>v[0]?'B':'A',pair(target)]}))+'<details><summary>Reward list and predictions by name, starting at zero</summary>'+table(['Source','Values'],[['Reward',c.goal.map(f).join(' · ')],...M.map(([k,m])=>[k,m.steps[h].prob[i].map(f).join(' · ')])])+'</details>'
+let keys=M.map(x=>x[0]).concat(['choice','hindsight','random'])
+$('stats').innerHTML=table(['Method','Validation','Forecast loss','Lost reward','Delay '+(h+1)+' loss','Delay '+(h+1)+' lost reward'],keys.map(k=>{let m=R.flatMap(v=>k==='random'?Object.values(v[w].models).slice(0,5):[v[w].models[v[w][k]||k]]);return [k,...[x=>x.validation,x=>x.loss,x=>x.regret,x=>x.steps[h].loss,x=>x.steps[h].regret].map(fn=>f(m.reduce((s,x)=>s+fn(x),0)/m.length))]}))
+}
+for(let id of ['world','item','step','delay'])$(id).onchange=draw;draw()

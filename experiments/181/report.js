@@ -1,0 +1,11 @@
+const $=id=>document.getElementById(id)
+function options(id,a){$(id).innerHTML=a.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');$(id).value='0'}
+const table=(head,body)=>'<div class="scroll"><table><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table></div>';
+options('seed',DATA.rows.map(r=>r.seed));options('item',Array.from({length:8},(_,i)=>(i<4?'Raise ':'Lower ')+(i%4)))
+const f=x=>x.toFixed(4),name=k=>k[0].toUpperCase()+k.slice(1),keys=Object.keys(DATA.rows[0].one.models)
+function draw(){
+let r=DATA.rows[$('seed').value],w=r[$('world').value],m=w.models,i=+$('item').value,b=+$('tick').value-1
+$('demo').innerHTML='<p>Gold shows the reliable channels, if any. Teal marks Greedy’s proposal in selection order listed below. Gray marks other channels.</p><svg viewBox="0 0 570 64" width="100%">'+[$('world').value==='one'?r.good:[],m.greedy.cols].map((a,h)=>'<text x="0" y="'+(18+29*h)+'">'+(h?'Greedy':'True')+'</text>'+w.single.map((v,j)=>'<rect x="'+(75+j*6.1)+'" y="'+(4+h*29)+'" width="5" height="20" fill="'+(a.includes(j)?h?'#00776f':'#d89000':'#ddd')+'"/>').join('')).join('')+'</svg><p>Press '+(b+1)+'. Known receives the true set only when one exists.</p>'+table(['Method','Proposal','Joint score','Input used','Values 0, 1','Press','Reward'],keys.map(k=>{let a=m[k],t=a.examples[b];return [name(k),k==='known'&&!a.use?'None':a.cols.join(', ')||'—',a.cols.length&&!(k==='known'&&!a.use)?f(a.score):'—',t.x?t.x[i].map(f).join(', '):k==='oracle'?'State '+t.state[i]:'No reading',t.values[i].map(f).join(', '),t.button[i],a.pay[i]]}))+'<details><summary>Selection observations · signs in channel order</summary>'+table(['Previous button','80 signs'],w.signs.map((v,j)=>[j?r.probe_actions[j-1]:'Start',v.join('')]))+'</details>'
+}
+$('stats').innerHTML=table(['Method','Hits','Accepted in One','One loss','One reward','Accepted in None'],keys.map(k=>[name(k),...['hits','use','regret','reward','none'].map(m=>{let v=DATA.rows.reduce((s,r)=>s+Number(r[m==='none'?'none':'one'].models[k][m==='none'?'use':m]),0);return ['use','none'].includes(m)?v:f(v/20)})]))
+$('tick').value='1';$('seed').onchange=$('world').onchange=$('item').onchange=$('tick').oninput=draw;draw()

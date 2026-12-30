@@ -1,0 +1,1 @@
+{"title":"Can two imagined switch flips replace all nine?","date":"28 Dec 2026","summary":"The selected pair usually improved on random choice, but preserved enough predictive accuracy in only 10 of 20 runs.","metric":"Squared error across all questions","preview":[{"label":"Selected","path":["select"]},{"label":"Random pair","path":["random"]},{"label":"Full","path":["flip"]}]}

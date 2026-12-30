@@ -1,0 +1,1 @@
+{"title":"Which delayed effects should fit in three numbers?","date":"29 Dec 2026","summary":"A compact forecast improved decisions for new goals in a world with three hidden effects.","metric":"Fraction beating Fixed","preview":[{"label":"512 decisions","where":{},"path":["win",0]},{"label":"End","where":{},"path":["win",5]}],"data":{"stats":"estimates.json"}}

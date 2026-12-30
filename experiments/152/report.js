@@ -1,0 +1,13 @@
+const $=id=>document.getElementById(id)
+function options(id,a){$(id).innerHTML=a.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');$(id).value='0'}
+const table=(head,body)=>'<div class="scroll"><table><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table></div>';
+options('seed',DATA.rows.map(r=>r.seed));$('sensor').value='0';$('item').value='0';
+const names={repeat1:'Repeat · current',repeat16:'Repeat · 16 weights',repeat0:'Repeat · average',given1:'Given · current',given16:'Given · 16 weights',given0:'Given · average',smooth1:'Smooth · current',smooth16:'Smooth · 16 weights',poprepeat1:'Population Repeat · current',poprepeat16:'Population Repeat · 16',popgiven1:'Population Given · current',popgiven16:'Population Given · 16',full1:'Full · current',full16:'Full · 16'};
+function draw(){
+let r=DATA.rows[$('seed').value],j=+$('sensor').value,i=+$('item').value;
+let h=Object.fromEntries(Object.entries(r.maps).map(([k,g])=>[k,r.inputs[i].map(v=>{let a=v.filter((x,b)=>b!==j&&g[j]===g[b]);return a.reduce((s,x)=>s+x,0)/Math.max(1,a.length)})]));
+let max=Math.max(1,...Object.values(h).flat().map(Math.abs));
+$('demo').innerHTML='<svg viewBox="0 0 580 145" width="100%"><path d="M10 70H570" stroke="#aaa"/>'+['repeat','given'].map((k,b)=>'<polyline fill="none" stroke="'+(b?'#7751a1':'#00776f')+'" stroke-width="3" points="'+h[k].map((x,z)=>(560-36*z)+','+(70-60*x/max)).join(' ')+'"/>').join('')+'</svg><p>Sensor '+j+' · tick '+(1039+i)+' · expected '+r.expected[i][j].toFixed(3)+' · observed at tick '+(1055+i)+' was '+r.observed[i][j].toFixed(3)+'.</p>'+table(['Method','Input','Prediction'],Object.entries(names).map(([k,l])=>{let s=k.replace('pop','').replace(/[0-9]/g,''),v=h[s];return [l,v?k.endsWith('0')?(v.reduce((a,b)=>a+b,0)/16).toFixed(3):k.endsWith('1')?v[0].toFixed(3):'16 peer means':k.endsWith('1')?'47 readings':'47 × 16 readings',r.models[k].outputs[i][j].toFixed(3)]}))+'<details><summary>Exact inputs · current first</summary>'+table(['Lag','Repeat','Given','Smooth',...r.device.map((_,x)=>x)],r.inputs[i].map((v,t)=>[t,...['repeat','given','smooth'].map(k=>h[k][t].toFixed(3)),...v.map((x,k)=>k===j?'Hidden':x.toFixed(3))]))+'</details>';
+}
+$('stats').innerHTML=table(['Method','Expected error','Observed error','Theory'],Object.entries(names).map(([k,l])=>[l,...['mse','observed','risk'].map(w=>DATA.rows[0].models[k][w]==null?'—':(DATA.rows.reduce((s,r)=>s+r.models[k][w],0)/DATA.rows.length).toFixed(4))]));
+$('seed').onchange=draw;for(let id of ['sensor','item'])$(id).oninput=draw;draw();

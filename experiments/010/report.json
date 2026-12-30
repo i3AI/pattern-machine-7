@@ -1,0 +1,35 @@
+{
+  "title": "Can predictions about four gates help answer a new question?",
+  "summary": "Ten lights control four gates. We tested whether learning to predict each gate helps predict when two gates disagree. A flaw in the test distorted the comparison on a separate question.",
+  "date": "27 Dec 2026",
+  "metric": "Gate disagreement \u00b7 accuracy after 1,024 examples",
+  "preview": [
+    {
+      "label": "Lights",
+      "where": {
+        "task": "gates"
+      },
+      "path": [
+        "raw"
+      ]
+    },
+    {
+      "label": "Internal activity",
+      "where": {
+        "task": "gates"
+      },
+      "path": [
+        "hidden"
+      ]
+    },
+    {
+      "label": "Gate predictions",
+      "where": {
+        "task": "gates"
+      },
+      "path": [
+        "forecasts"
+      ]
+    }
+  ]
+}

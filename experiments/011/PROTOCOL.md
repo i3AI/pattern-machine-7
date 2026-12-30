@@ -1,0 +1,7 @@
+# 011 · Does predictive transfer survive an independent test split?
+
+Corrective replication, defined after observing the split failure in 010. Keep every hyperparameter, architecture, stream length, assignment and endpoint in 010. Change only the split and check its independence before training. Use the same seeds 100–119 for a paired diagnostic, not fresh confirmation.
+
+For each assignment, partition by the parity of the first light in each of the four gate pairs and the first light in the unused pair. This still gives 512 displays in each set. All 32 combinations of the four gate states and the unused pair’s match indicator must occur exactly 16 times on each side. Verify the correct labels are the same for complementary examples sharing those five variables. The learner is not told the split generator. The comparison controls cues in the true gate states, not tiny residual variation in the learned forecasts.
+
+The same decisions apply as in 010. Forecasts need ≥90% mean accuracy at 1,024 new labels, ≥10 points above raw, ≥5 above hidden activations and both wins on ≥16 runs. Check raw performance at 5,120 labels for the total-example comparison. Expect unrelated accuracy of true states to be 50% exactly in both sets, forecast accuracy near 50% (45–55% on average) and at least 20 points below raw. If the primary criterion fails again, evaluate the 256-example observation in a separate preregistered sample with a meaningful application-level test before claiming specific benefits. The goal is diagnosis rather than optimizing the selected time point.

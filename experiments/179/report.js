@@ -1,0 +1,11 @@
+const $=id=>document.getElementById(id)
+function options(id,a){$(id).innerHTML=a.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');$(id).value='0'}
+const table=(head,body)=>'<div class="scroll"><table><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table></div>';
+options('seed',DATA.rows.map(r=>r.seed));options('item',Array.from({length:8},(_,i)=>(i<4?'Raise ':'Lower ')+(i%4)))
+const f=x=>x.toFixed(4),name=k=>k[0].toUpperCase()+k.slice(1),keys=Object.keys(DATA.rows[0].remap)
+function draw(){
+let r=DATA.rows[$('seed').value],m=r[$('world').value],i=+$('item').value,b=+$('tick').value-1
+$('demo').innerHTML='<p>Press '+(b+1)+' is outlined. Each square shows the actual button chosen. Teal is 0 and purple is 1. Different choices lead to different readings.</p><svg viewBox="0 0 570 175" width="100%">'+keys.map((k,n)=>'<text x="0" y="'+(18+28*n)+'">'+name(k)+'</text>'+m[k].examples.map((e,j)=>'<rect x="'+(100+76*j)+'" y="'+(3+n*28)+'" width="70" height="21" stroke="'+(b===j?'#d89000':'none')+'" stroke-width="3" fill="'+(e.press[i]?'#8055a3':'#00776f')+'"/>').join('')).join('')+'</svg>'+table(['Model','Four readings','Values 0, 1','Press','Optimal values here','Terminal reward'],keys.map(k=>{let t=m[k].examples[b];return [name(k),t.readings[i].slice(0,4).map(f).join(', '),t.scores[i].map(f).join(', '),t.press[i],t.truth[i].map(f).join(', '),m[k].terminal[i]]}))+'<details><summary>Full observations and code distributions</summary>'+table(['Method','96 readings','Code probabilities'],keys.map(k=>{let t=m[k].examples[b];return [name(k),t.readings[i].map(f).join(' '),t.belief?t.belief[i].map(f).join(' '):'True state '+t.state[i]]}))+'</details>'
+}
+$('stats').innerHTML=table(['Method','Original','Remap','Broken','Confidence','Code accuracy'],keys.map(k=>[name(k),...['original','remap','broken'].map(w=>['reward','regret'].map(m=>f(DATA.rows.reduce((s,r)=>s+r[w][k][m],0)/20)).join(' / ')),...['confidence','accuracy'].map(m=>k==='oracle'?'—':f(DATA.rows.reduce((s,r)=>s+r.broken[k][m],0)/20))]))
+$('tick').value='1';$('seed').onchange=$('world').onchange=$('item').onchange=$('tick').oninput=draw;draw()

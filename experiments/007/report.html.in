@@ -1,0 +1,26 @@
+<section id="objectives"><div class="kicker">01 / Objectives</div><h2>Can a change of question change which observations count together?</h2><p>Find out whether prediction errors can reveal which light matters for each cart. Test whether the choice transfers to new combinations of lights and what happens when the displayed question no longer identifies the cart.</p></section>
+<section id="setup"><div class="kicker">02 / Setup</div><h2>Four lights, two carts, one question</h2>
+<p>Each light is either off or on. For the relevant light, off means a cart moves one or two spaces with equal probability. On means three or four. Two lights are distractions. No pictures are involved. We deliberately gave the learner a small set of clues so we could isolate the problem of choosing among them.</p>
+<p>Every example contains four light readings, a question about one cart and the observed travel distance. Each run has a different assignment of lights to carts. We use 12 of the 16 possible displays for training and reserve four for testing. After 4,096 examples, we ask about both carts for every reserved display.</p>
+<ul><li><b>Choose one light.</b> For each question, keep separate predictions for each possible light. Track the errors made before seeing each answer. Use the light with the lowest accumulated log loss, a score that penalizes confident mistakes heavily.</li>
+<li><b>Neural network.</b> Feed all four lights and the question to a network with 16 hidden units. Learn to forecast the four possible distances directly.</li>
+<li><b>Ignore the lights.</b> Count outcomes separately for each question.</li>
+<li><b>Supply the correct light.</b> Tell a counting model exactly which light belongs to each cart. This gives a reference for successful selection.</li></ul>
+</section>
+<section id="results"><div class="kicker">03 / Specific findings</div><h2>The learner selected the right lights in all 20 runs</h2>
+<p>At the first check after 32 examples, every run had selected both correct lights. At 16 examples, 16 of 20 runs had done so. All 20 passed the final test. We measure probability error as the share of probability that must move between distances to reach the correct forecast. Smaller is better.</p>
+<div class="scroll"><table><tr><th>How the answer was predicted</th><th>Question identifies the cart</th><th>Question label randomized</th></tr>
+<tr><td>Choose one light</td><td>1.48%</td><td>31.07%</td></tr>
+<tr><td>Neural network</td><td>7.78%</td><td>8.40%</td></tr>
+<tr><td>Ignore the lights</td><td>50.00%</td><td>36.70%</td></tr>
+<tr><td>Light assigned to the displayed question</td><td>1.48%</td><td>28.67%</td></tr></table></div>
+<p>In the second test we replaced the question label with a random choice during training and testing. The observed outcome could now come from either cart. The correct forecast averages both carts’ possibilities. The neural network beat the single-light learner in every such run.</p>
+<div class="panel"><h3>Inspect a real test prediction</h3><div class="controls">
+<label>Run<select id="run"></select></label><label>Display<select id="pattern"><option>0000</option><option>0111</option><option>1000</option><option>1111</option></select></label>
+<label>Question<select id="cart"><option>Cart A</option><option>Cart B</option></select></label>
+<label>Question label<select id="control"><option>Reliable</option><option>Randomized</option></select></label></div>
+<div id="lights" class="row"></div><p id="assignment" class="note"></p>
+<div class="scroll" id="forecast"></div>
+<small>1 means on. The orange outline marks the selected light. Each row gives the probabilities of traveling one, two, three or four spaces. Change the question while keeping the lights fixed.</small></div></section>
+<section id="lessons"><div class="kicker">04 / What we learned</div><h2>One clue works when one clue is enough</h2><p>The learner discovered which of four supplied lights predicted each cart. It matched a method given the correct assignment. When the question label was unreliable, both lights could matter at once. The one-light rule then lost to the neural network in all 20 runs.</p><p>This is a controlled demonstration of selecting a useful distinction. The learner still started with four human-defined features. It has yet to discover a feature from raw observations or build a hierarchy.</p></section>
+<section id="next"><div class="kicker">05 / Next steps</div><h2>What to test next</h2><ol><li>Let the learner combine several clues. Compare selecting one, averaging predictions and learning weights for the alternatives.</li><li>Require a combination of two clues to predict the answer, then test on new combinations of irrelevant clues.</li><li>Show the clues as pixels and check whether the learner can find the same distinctions without receiving four named inputs.</li></ol></section>

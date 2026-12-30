@@ -1,0 +1,12 @@
+const $=id=>document.getElementById(id)
+function options(id,a){$(id).innerHTML=a.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');$(id).value='0'}
+const table=(head,body)=>'<div class="scroll"><table><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table></div>';
+const R=DATA.rows,W=['ring','stock','register','dial'],f=x=>x.toFixed(5),pair=x=>x.map(f).join(' / ')
+options('world',W);options('item',R.map(x=>x.seed));options('block',[1,2,3,4,5,6,7,8]);$('block').value='5';options('delay',[1,4]);options('measure',['Lost reward','Forecast loss']);options('window',['All scored starts','First 1,024'])
+function draw(){
+let w=W[+$('world').value],r=R[+$('item').value][w],i=+$('block').value,b=r.blocks[i],M=Object.entries(b.models),d=+$('delay').value,early=+$('window').value,h=(early?'early':'')+(['regret','loss'][+$('measure').value])+[1,4][d],avg=fn=>R.reduce((s,x)=>s+fn(x[w]),0)/R.length
+$('demo').innerHTML='<p>First display · '+b.obs.join(', ')+'. True starting name '+b.state+', recorded button '+('AB'[b.action])+', resulting name at this delay '+b.actual[d]+'.</p>'+table(['Method','Message','Reward A / B','Pick','True reward A / B'],M.map(([k,m])=>[k,m.code,pair(m.values[d]),m.values[d][1]>m.values[d][0]?'B':'A',pair(b.true[d])]))+'<details><summary>Reward list and full forecasts for the recorded button</summary>'+table(['Name','Reward',...M.map(x=>x[0])],r.goal.map((x,j)=>[j,f(x),...M.map(([k,m])=>f(m.probs[d][j]))]))+'</details>'
+let colors=['#b84725','#00786c','#453a99','#a07805','#5098ae','#962771'],series=M.map(([k])=>r.blocks.map((_,t)=>avg(x=>x.blocks[t].models[k][h]))),min=Math.min(...series.flat()),max=Math.max(...series.flat()),y=x=>175-145*(x-min)/(max-min||1)
+$('stats').innerHTML='<svg width="100%" viewBox="0 0 615 218"><rect x="198" y="20" width="210" height="165" fill="#f9e9d9"/><text x="0" y="35">'+f(max)+'</text><text x="0" y="178">'+f(min)+'</text>'+series.map((a,j)=>'<polyline fill="none" stroke="'+colors[j]+'" stroke-width="2.5" points="'+a.map((v,i)=>(95+70*i)+','+y(v)).join(' ')+'"/>').join('')+r.blocks.map((_,j)=>'<text x="'+(90+70*j)+'" y="205">'+(j+1)+'</text>').join('')+'</svg>'+table(['Method',1,2,3,4,5,6,7,8],M.map(([k],j)=>['<span style="color:'+colors[j]+'">●</span> '+k,...series[j].map(f)]).concat([['Archive use',...r.blocks.map((_,t)=>(100*avg(x=>x.blocks[t][early?'early':'archive'])).toFixed(1)+'%')]]))
+}
+for(let id of ['world','item','block','measure','delay','window'])$(id).onchange=draw;draw()

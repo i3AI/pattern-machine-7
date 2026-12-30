@@ -1,0 +1,26 @@
+<section id="objectives"><div class="kicker">01 / Objectives</div><h2>Can the same learner be decisive and uncertain?</h2><p>Test whether one learned message can support two kinds of answers. It should identify a specific landing position when the evidence is complete and preserve all four possibilities when the first picture is missing. Check whether increasing the number of messages helps.</p></section>
+<section id="setup"><div class="kicker">02 / Setup</div>
+
+<h2>Four distances and one more message</h2>
+<p>A toy cart moves one, two, three or four spaces when we gently push it. The cart starts in a random place. Its paint pattern tells us nothing about the distance. We photograph the cart before and after the push, then return it to position 8 and ask where a second push would take it.</p>
+<p>In one quarter of training examples, we remove the first picture and tell the network it is missing. Now each of the four answers deserves 25% probability. This is the fifth message we want the network to learn, <b>“I can’t tell which of the four it is.”</b></p>
+<div class="panel split">
+<div><b>Try the ideal prediction</b><p>For a second push twice as strong to the right, the cart can land at 10, 12, 14 or 16. Hide the first picture and watch the probabilities change.</p>
+<div class="controls"><label>First movement<select id="move"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label><button id="toggle" aria-pressed="false">Hide first picture</button></div></div>
+<figure><div id="ideal"></div><figcaption>Calculated from the rules of the simulation. These are the probabilities an ideal predictor would give.</figcaption></figure></div>
+<h3>How many different messages can the network send?</h3>
+<p>One part of the network summarizes the pictures and first push. Another part receives that message and the second push. Only the first part knows if a picture is missing.</p>
+<p>We tried three message formats. Two decimal numbers can represent many values. Two bits, each either 0 or 1, allow four messages. Three bits allow eight. Two bits cannot encode all five exact answers. Three bits have enough room, but the network still has to learn how to use them.</p></section>
+<section id="results"><div class="kicker">03 / Specific findings</div>
+<h2>Getting the answer right was easier than expressing doubt</h2>
+<p>The network using two decimal numbers picked the correct position on 99.92% of trials with both pictures. With one picture missing it gave its favorite answer an average probability of 37.08%. A fair forecast would give it 25%.</p>
+<p>To measure the whole forecast, we use <b>total variation distance</b>. It is the share of probability we must move between answers to make the forecast correct. For example, changing a forecast of 40%, 20%, 20%, 20% to four equal shares requires moving 15%. Smaller is better.</p>
+<div class="panel"><div class="controls"><label>Training run<select id="seed"><option value="all">Mean of five</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<label>Measure<select id="measure"><option>Correct positions · both pictures</option><option>Probability to move · both pictures</option><option>Probability to move · missing picture</option><option>Highest probability · missing picture</option></select></label></div>
+<div id="measured" aria-live="polite"></div><p id="target" class="note"></p></div>
+<h3>Which training runs passed?</h3>
+<p>Each run used a different set of patterns, examples and starting weights. A pass required at least 95% correct with both pictures and at most 5% probability to move with both pictures and 10% with one missing. We required four passes out of five to call a method reliable.</p>
+<div class="scroll" id="passes"></div>
+<p>None met that standard. With three bits, run 1 guessed correctly only 25% of the time even when it had both pictures. Run 4 reached 99.94%. The extra bit made success possible, but training was inconsistent.</p></section>
+<section id="lessons"><div class="kicker">04 / What we learned</div><h2>Uncertainty and ignorance can look alike</h2><p>A learner that guesses equally often on every trial can appear appropriately uncertain on incomplete examples. It must also make precise forecasts when it has enough information. The two-number version passed both tests in two runs, the two-bit version in none and the three-bit version in one.</p><p>Four messages cannot express all five ideal forecasts exactly. Eight messages can, yet training usually failed to find them. We supplied the missing-picture signal. This study does not establish that the learner can notice unfamiliar inputs on its own.</p></section>
+<section id="next"><div class="kicker">05 / Next steps</div><h2>What to test next</h2><ol><li><a href="../004/report.html">Separate perception from encoding.</a> Supply the exact distance on complete trials and independently remove the uninformative picture on incomplete trials.</li><li>Compare learning from single outcomes with learning from accumulated frequencies.</li></ol></section>

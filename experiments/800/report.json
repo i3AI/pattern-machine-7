@@ -1,0 +1,1 @@
+{"title":"Can the camera plan a route for a goal it never practiced?","date":"29 Dec 2026","summary":"The same motion model supported a new alignment goal. Search with learned motion averaged 0.139 miss and with known motion 0.137.","metric":"Fraction beating greedy","preview":[{"label":"Two targets · eight steps","where":{},"path":["win",0]}],"data":{"stats":"estimates.json"}}

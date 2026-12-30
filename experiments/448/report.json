@@ -1,0 +1,1 @@
+{"title":"Can earlier measurements keep a feedback loop stable?","date":"28 Dec 2026","summary":"A learned constraint passed 19 of 20 runs in both worlds. Evidence for a consistent advantage over simpler corrections was mixed.","metric":"Fraction of 20 runs","preview":[{"label":"Equal gains","path":["original","passed",1]},{"label":"Unequal gains","path":["unequal","passed",1]}]}

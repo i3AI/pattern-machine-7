@@ -1,0 +1,11 @@
+const $=id=>document.getElementById(id)
+function options(id,a){$(id).innerHTML=a.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');$(id).value='0'}
+const table=(head,body)=>'<div class="scroll"><table><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table></div>';
+options('seed',DATA.rows.map(r=>r.seed));options('state',[0,1,2,3]);options('item',[0,1,2])
+const f=x=>x.toFixed(5),name=k=>k[0].toUpperCase()+k.slice(1),keys=Object.keys(DATA.rows[0].models)
+function draw(){
+let r=DATA.rows[$('seed').value],j=+$('state').value,i=+$('item').value,h=+$('h').value,x=r.inputs[j][i]
+$('demo').innerHTML='<p>First goal · '+(r.sign>0?'maximize':'minimize')+' channel '+r.channel+' · '+h+' presses left. Bars show the 96 input channels. Purple marks independent noise.</p><svg viewBox="0 0 580 132" width="100%"><path stroke="#777" d="M0 66H580"/>'+x.map((v,b)=>{let y=60*v/Math.max(...x.map(Math.abs));return '<rect x="'+(2+b*6)+'" y="'+(66-Math.max(0,y))+'" width="5" height="'+Math.abs(y)+'" fill="'+(b<80?'#00776f':'#815ca3')+'"/>'}).join('')+'</svg>'+table(['Method','Top center','Final code','Values 0, 1','Press','Mean return'],keys.map(k=>{let m=r.models[k],c=m.codes[j][i],s=m.steps[h-1],v=m.scores[j][i];return [name(k),v.indexOf(Math.max(...v)),c,s.q[s.mapping[c]].map(f).join(', '),s.press[j][i],f(s.actual[j])]}))+'<details><summary>All center scores</summary>'+table(['Method','Scores in center order'],keys.map(k=>[name(k),r.models[k].scores[j][i].map(f).join(', ')]))+'</details><details><summary>Current inputs and training examples for both regressions</summary>'+table(['Channel','Current',...r.examples.flatMap(e=>['Input '+e.action,'Forecast '+e.action,'Next '+e.action])],x.map((v,b)=>[b,f(v),...r.examples.flatMap(e=>[e.input[b],e.output[b],e.observed[b]].map(f))]))+'</details>'
+}
+$('stats').innerHTML=table(['Method','Code match','Action match','Regret','Products','Storage'],keys.map(k=>[name(k),...['match','action','regret','ops','storage'].map(m=>{let x=DATA.rows.reduce((s,r)=>s+r.models[k][m],0)/20;return x>1?x.toFixed(1):f(x)})]))
+$('h').value='6';for(let id of ['seed','state','item'])$(id).onchange=draw;$('h').oninput=draw;draw()

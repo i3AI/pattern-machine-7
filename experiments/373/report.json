@@ -1,0 +1,1 @@
+{"title":"Does disagreement tell us when to trust the sensors?","date":"28 Dec 2026","summary":"Four readings often revealed the noise level, but grouping by disagreement failed to improve on a single running estimate of error.","metric":"Runs meeting requirements","preview":[{"label":"Independent errors","path":["passes"]},{"label":"Shared errors","path":["shared"]}]}

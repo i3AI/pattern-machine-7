@@ -1,0 +1,12 @@
+const $=id=>document.getElementById(id)
+function options(id,a){$(id).innerHTML=a.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');$(id).value='0'}
+const table=(head,body)=>'<div class="scroll"><table><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table></div>';
+options('seed',DATA.rows.map(r=>r.seed));$('item').value='0';
+const names={uniform:'Uniform',adaptive:'Adaptive',ordinary:'Ordinary',informed:'Informed'},act=x=>x?'Pulse':'Wait';
+function draw(){
+let r=DATA.rows[$('seed').value],d=r[$('mode').value],i=+$('item').value,q=r.test[i],y=+$('goal').value,match=p=>p.reduce((s,v,j)=>s+(r.classes[j]===y?v:0),0).toFixed(3);
+$('demo').innerHTML='<svg viewBox="0 0 570 156" width="100%">'+[...d.practice,q].map((row,j)=>'<text x="2" y="'+(j*52+29)+'">'+(j<2?'Practice '+(j+1):'Test')+'</text>'+row.map((x,k)=>'<g transform="translate('+(110+k*68)+','+(j*52+3)+')"><rect width="60" height="40" rx="4" fill="hsl('+(x*137%360)+',62%,'+(35+15*(x%3))+'%)" stroke="'+(r.pos.includes(k)?'black':'none')+'" stroke-width="3"/><text x="30" y="26" text-anchor="middle" fill="white">'+x+'</text></g>').join('')+(j<2?'<text x="460" y="'+(j*52+29)+'">Output '+d.observed[j]+'</text>':'')).join('')+'</svg><p>Adaptive chose position '+(1+r.chosen)+'. Ordinary chose '+(1+r.plain)+'. The practice pair outcomes were expected to be in classes '+d.expected.join(' and ')+'.</p>'+table(['Site','Deviation changed','Class changed','Pairs sampled'],r.scores.map((v,j)=>[j+1,v.toFixed(3),r.naive[j].toFixed(3),d.diagnostic.surprise[j]]))+'<p>Best decision '+act(d.optimal[i][y])+'.</p>'+table(['Method','Learned bits','Wait','Pulse','Choice'],Object.entries(names).map(([k,l])=>{let m=r[k].models.surprise;return [l,q.map(x=>m.code[x]).join(''),match(d.passive[i]),match(m.outputs[i]),act(m.act[i][y])]}))+'<details><summary>Next-color probabilities</summary>'+table(['Method',...r.classes.map((_,j)=>j)],[['Ordinary',...d.passive[i].map(v=>v.toFixed(3))],['Truth',...d.truth[i].map(v=>v.toFixed(3))],...Object.entries(names).map(([k,l])=>[l,...r[k].models.surprise.outputs[i].map(v=>v.toFixed(3))])])+'</details>';
+$('stats').innerHTML=table(['Method','Agreement','Total variation','Regret'],Object.entries(names).map(([k,l])=>[l,...['agreement','tv','regret'].map(t=>(DATA.rows.reduce((s,r)=>s+r[k].models.surprise[t],0)/DATA.rows.length).toFixed(5))]));
+}
+for(let id of ['seed','mode','goal'])$(id).onchange=draw;
+$('item').oninput=draw;draw();

@@ -1,0 +1,1 @@
+Initial unpublished interval calculation used quantile fractions with a percentile function. Replaced that function by quantile, preserving fractions .025 and .975, resamples and all decisions. Original per-world outputs matched the corrected rerun byte for byte. The first estimates here should not be used.

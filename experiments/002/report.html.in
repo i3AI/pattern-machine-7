@@ -1,0 +1,32 @@
+<section id="objectives"><div class="kicker">01 / Objectives</div><h2>Does the first picture provide necessary information?</h2><p>Check whether the high score in Experiment 001 could be explained by reading a single position. Then test whether a network can learn the change between two pictures when the starting point varies.</p></section>
+<section id="setup"><div class="kicker">02 / Setup</div>
+
+<h2>Same ending, four possible journeys</h2>
+<p>Imagine a toy cart that moves one, two, three or four spaces when given a gentle push. The number depends on the cart. A camera records the cart before and after the push. Then we return it to mark 8 on a numbered track and ask where a second push will take it.</p>
+<p>In <a href="../001/report.html">Experiment 001</a> every first push started at the center. A network could ignore the first picture and measure how far the cart ended up from the center. We wanted to know whether it could still predict correctly when it had to compare two pictures.</p>
+<div class="panel split">
+<div><h3>Hold the ending fixed</h3>
+<p>Here the first push is to the right. Choose a travel distance. Notice which picture changes. Then hide the first picture and try to work out the distance from the second.</p>
+<div class="controls">
+<label>Distance traveled<select id="distance"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+<label>Show<select id="view"><option>Both pictures</option><option>Last picture only</option></select></label>
+<label>Final camera column<input type="range" id="finish" min="0" max="12" value="9"></label></div></div>
+<figure><svg viewBox="0 0 470 265" id="frames" role="img" aria-label="Before and after images of a patterned cart"></svg><figcaption id="caption" aria-live="polite"></figcaption></figure></div>
+<p class="note">Illustration of the task. The camera has 13 columns. An image extending off one edge continues at the other, so the border gives no clue about the distance. Only the first movement uses this wrapping view.</p>
+</section>
+<section id="results"><div class="kicker">03 / Specific findings</div>
+
+<h2>One picture worked only with a fixed start</h2>
+<p>We trained five versions of the same neural network from scratch. Each summarized its observations as two decimal numbers. The prediction step received those numbers and the direction and strength of the second push. It chose a landing position from 0 to 16.</p>
+<p>In the last comparison, we helped the network by sliding one picture across the other and measuring how well they matched at each of 13 offsets. This is called <b>cross-correlation</b>. It gives the network a direct way to compare the pictures.</p>
+<div class="panel">
+<div class="controls"><label>Training run<select id="seed"><option value="all">Average of five</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<label>Cart type<select id="group"><option value="all">All distances</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div>
+<div id="bars" aria-live="polite"></div>
+<p class="note">Percentage of exact landing positions predicted correctly for 16 new paint patterns. A run number identifies the random starting weights, paint patterns and example sequence shared by all five versions. The 25% chance level applies across all four distances together.</p></div>
+<h3>What changed?</h3>
+<p>When the starting point was fixed, a network trained with the last picture alone scored 94.88%. The original two-picture version scored 94.30%. This shows that a shortcut was available. We cannot tell whether the original network used it.</p>
+<p>With random starts, the last picture alone yielded exactly 25% in every run. With both pictures, the network scored 100% for every distance and every camera offset. Supplying the alignment scores also yielded 100%. The plain network solved this task without that help.</p>
+</section>
+<section id="lessons"><div class="kicker">04 / What we learned</div><h2>The relationship between pictures matters</h2><p>A network could solve the fixed-start version without looking at the first picture. Varying the starting position made the first picture necessary. A plain network then predicted the right position for every tested camera offset. It needed no built-in image alignment.</p><p>The camera had just 13 positions and the possible distances never changed. Remembering a finite set of image relationships could still explain the result. There is no evidence yet of a general law of motion.</p></section>
+<section id="next"><div class="kicker">05 / Next steps</div><h2>What to test next</h2><ol><li><a href="../003/report.html">Give one network both complete and incomplete examples.</a> Test whether it expresses uncertainty when a picture is absent.</li><li>Withhold entire starting positions and test whether predictions transfer to unfamiliar movements.</li></ol></section>

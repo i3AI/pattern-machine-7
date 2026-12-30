@@ -1,0 +1,1 @@
+{"title":"Can a trust estimate tell the learner where to look?","date":"29 Dec 2026","summary":"The same prediction guided attention and belief updates. Direct training on improvement did better.","metric":"Fraction beating Random","preview":[{"label":"Eight ticks","where":{},"path":["win",0]},{"label":"One tick","where":{},"path":["win",1]}],"data":{"stats":"estimates.json"}}

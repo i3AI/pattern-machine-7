@@ -1,0 +1,1 @@
+{"title":"Can two learners teach each other from one microphone reading?","date":"28 Dec 2026","summary":"Two numbers in each direction reduced training storage but transfer was unreliable. Nine of 20 runs passed.","metric":"Runs meeting requirements","preview":[{"label":"Transfer","path":["passes"]},{"label":"Original readers close to refitted","path":["live"]}]}

@@ -1,0 +1,1 @@
+The inherited launcher used 96 instead of registered 64. Isolated replay matched. Archived before inspecting statistics. Only the launcher width tuple was corrected before running registered comparisons.

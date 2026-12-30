@@ -1,0 +1,24 @@
+<section id="objectives"><div class="kicker">01 / Objectives</div><h2>When should two observations be kept separate?</h2><p>Test whether pooling evidence destroys information when the remaining clue predicts which outcomes are possible. Compare a rule that keeps the distinction with one that discards it.</p></section>
+<section id="setup"><div class="kicker">02 / Setup</div>
+<h2>Which past examples belong together?</h2>
+<p>A toy cart moves one, two, three or four spaces after a gentle push. We photograph it before and after, then put it back at mark 8. A neural network must predict where a second push will take it. With both pictures, the distance traveled tells us the answer.</p>
+<p>On one trial in four the first picture is missing. The starting position was random. In this experiment a new indicator tells the network whether the cart travels a short distance (one or two spaces) or a long distance (three or four). Each remaining option is equally likely.</p>
+<div class="panel"><h3>Try a double push to the right</h3>
+<div class="controls"><label>Indicator<select id="cue"><option>Short distance</option><option>Long distance</option></select></label>
+<label>Which examples count?<select id="rule"><option>Every cart</option><option>Only carts with this indicator</option></select></label></div>
+<div id="demo" aria-live="polite"></div>
+<p id="reason"></p>
+<small>Illustration of ideal long-run frequencies. The simulation gives the network a numerical indicator. The colors here distinguish possible from impossible positions.</small></div>
+<h3>What did we change in training?</h3>
+<p>Every network received the same pictures and indicator. Only the lesson it learned from an incomplete example changed.</p>
+<ol><li><b>Single outcome.</b> Learn from the position where this cart actually landed.</li><li><b>All carts.</b> Learn from the frequencies of past outcomes for this push, combining short and long distances.</li><li><b>Matching carts.</b> Learn from past outcomes for this push and the same indicator.</li></ol>
+<p>We only used earlier outcomes. At test time the networks had to predict from their own weights, without the frequency tables.</p></section>
+<section id="results"><div class="kicker">03 / Specific findings</div>
+<h2>Combining unlike carts taught the wrong odds</h2>
+<p>We measure how much probability must move between positions to make a forecast correct. For example, if four positions get 25% each and only two are possible, half the probability must move. This measure is called <b>total variation distance</b>. Smaller is better.</p>
+<div class="panel"><div class="controls"><label>Training run<select id="seed"><option value="all">Mean of ten</option></select></label><label>Measure<select id="metric"><option>Probability error · one picture</option><option>Probability on impossible positions</option><option>Probability error · both pictures</option><option>Correct answer · both pictures</option></select></label></div>
+<div id="chart" aria-live="polite"></div>
+<p class="note">Each run uses new initial weights, examples and paint patterns. The three methods see the same stream within each run.</p></div>
+<p>On incomplete trials, average probability error was 49.58% when all carts contributed to the same counts, 14.05% for individual outcomes and 7.51% when counts separated short and long movements. Matching carts won every paired comparison on this measure.</p><p>To pass a run, a method needed at least 95% correct positions with both pictures and an average probability error at or below 5% with both pictures and 10% with one. Matching carts passed nine of ten runs. Run 21 missed with 11.9% error on incomplete trials. Neither alternative passed a run.</p></section>
+<section id="lessons"><div class="kicker">04 / What we learned</div><h2>The right grouping depends on what changes the answer</h2><p>All three networks had access to the same clue. Teaching the same odds for short and long distances encouraged the network to ignore it. The experiment demonstrates the cost of a poor grouping rule. We still wrote the good rule ourselves.</p></section>
+<section id="next"><div class="kicker">05 / Next steps</div><h2>What to test next</h2><ol><li><a href="../007/report.html">Let the learner choose among several clues.</a> Ask about two different carts and test whether it changes its choice.</li><li>Compare transfer to new clue combinations with a network trained to predict the outcomes directly.</li></ol></section>

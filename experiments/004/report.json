@@ -1,0 +1,7 @@
+{
+"title":"What makes it hard to learn when to be uncertain?",
+"date":"27 Dec 2026",
+"summary":"A neural network must compare two pictures to measure how far a cart moved. When one picture is missing, it should admit that four distances are equally possible. We made each job easier in turn to find out where learning broke down.",
+"metric":"With both pictures · correct positions",
+"preview":[{"label":"Original pictures · two numbers","where":{"mode":"continuous","condition":"raw"},"path":["visible","accuracy"]},{"label":"Motion supplied · two numbers","where":{"mode":"continuous","condition":"shift"},"path":["visible","accuracy"]}]
+}

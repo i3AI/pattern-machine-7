@@ -1,0 +1,1 @@
+{"title":"Which device needs the next message?","date":"28 Dec 2026","summary":"Recent local errors redirected one shared connection faster than estimates learned only on delivery.","metric":"Fraction of runs","preview":[{"label":"Benefit passed","path":["passes"]},{"label":"Local error passed","path":["simple"]},{"label":"Benefit beat local error by 5%","path":["beats"]}]}

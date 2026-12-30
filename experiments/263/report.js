@@ -1,0 +1,11 @@
+const $=id=>document.getElementById(id)
+function options(id,a){$(id).innerHTML=a.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');$(id).value='0'}
+const table=(head,body)=>'<div class="scroll"><table><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table></div>';
+const R=DATA.rows,W=['ring','stock','register','dial'],f=x=>x.toFixed(6)
+options('world',W);$('world').value='2';options('item',R.map(r=>r.seed));options('fit',['learned','population','equality']);options('button',['A','B']);options('light',['Off','On']);options('noise',['10%','30%'])
+function draw(){
+let w=W[+$('world').value],k=['learned','population','equality'][+$('fit').value],r=R[+$('item').value][w],a=+$('button').value,l=+$('light').value,i=+$('noise').value,M=Object.entries(r[k].models),q=m=>m.probs[i][a][l],t=r.truth[i][a][l],val=x=>x.reduce((s,v,j)=>s+v*r.goal[j],0),avg=(name,fn)=>R.reduce((s,x)=>s+fn(x[w][k].models[name]),0)/R.length
+$('demo').innerHTML='<p>Chance of the first set, with the true probability marked by a line · '+f(val(t))+'</p><svg width="100%" viewBox="0 0 610 136">'+M.map(([name,m],j)=>'<text x="3" y="'+(j*32+22)+'">'+name+'</text><rect x="120" y="'+(j*32+4)+'" height="23" width="'+(365*val(q(m)))+'" fill="#55b999"/><text x="500" y="'+(j*32+22)+'">'+f(val(q(m)))+'</text>').join('')+'<path d="M'+(120+365*val(t))+' 0v130" stroke="#b84425" stroke-width="3"/></svg>'+table(['Model','Choice','True success'],M.map(([name,m])=>[name,val(q(m))>=.5?'First':'Second',f(val(q(m))>=.5?val(t):1-val(t))]))+'<details><summary>Lamp rule, set membership and predictions by final name</summary>'+table(['Name','Lamp','First set','Truth',...M.map(x=>x[0])],t.map((p,j)=>[j,r.lamp[j],r.goal[j],f(p),...M.map(([name,m])=>f(q(m)[j]))]))+'</details>'
+$('stats').innerHTML=table(['Model','Error','Lost success','Groups per step','Entries'],M.map(([name,m])=>[name,f(avg(name,x=>x.error[i])),f(avg(name,x=>x.regret[i])),m.sizes.map((_,j)=>avg(name,x=>x.sizes[j]).toFixed(1)).join(' → ')||'All',Math.round(avg(name,x=>x.entries))]))
+}
+for(let id of ['world','item','fit','button','light','noise'])$(id).onchange=draw;draw()

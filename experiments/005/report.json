@@ -1,0 +1,7 @@
+{
+"title":"Can past outcomes help a network express uncertainty?",
+"date":"27 Dec 2026",
+"summary":"A cart can move one, two, three or four spaces. When we hide the starting position, all four distances are equally likely. Should a neural network learn from the latest landing position or from how often each position occurred in the past?",
+"metric":"Missing picture · probability error (lower is better)",
+"preview":[{"label":"Latest outcome","where":{"condition":"single"},"path":["masked","tv"]},{"label":"Past frequencies","where":{"condition":"pooled"},"path":["masked","tv"]}]
+}

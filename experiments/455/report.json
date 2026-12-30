@@ -1,0 +1,1 @@
+{"title":"Which two observations should the learner request?","date":"28 Dec 2026","summary":"Choosing where predictions disagreed performed much like random selection. No run passed. Explore every pair against withheld readings.","metric":"Fraction of 20 runs","preview":[{"label":"Selection passed","path":["passes"]},{"label":"Hindsight opportunity","path":["viable"]}]}

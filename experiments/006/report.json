@@ -1,0 +1,7 @@
+{
+"title":"When does averaging past outcomes make predictions worse?",
+"date":"27 Dec 2026",
+"summary":"A camera loses the first of two pictures of a moving cart. A separate indicator still tells us whether it moved a short or long distance. Should the network learn from every cart or only those with the same indicator?",
+"metric":"One picture · probability error (lower is better)",
+"preview":[{"label":"Individual outcomes","where":{"condition":"single"},"path":["masked","tv"]},{"label":"All carts together","where":{"condition":"global"},"path":["masked","tv"]},{"label":"Matching carts","where":{"condition":"cue"},"path":["masked","tv"]}]
+}

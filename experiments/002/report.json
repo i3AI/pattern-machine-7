@@ -1,0 +1,7 @@
+{
+"title":"Can one picture tell us how far a cart moved?",
+"date":"27 Dec 2026",
+"summary":"If every cart starts at the same mark, its final position tells us the distance. What happens if the starting mark changes on every trial? We trained neural networks with either one picture or two.",
+"metric":"Random starts · correct predictions",
+"preview":[{"label":"Before and after","where":{"mode":"random_pair"},"path":["accuracy"]},{"label":"After only","where":{"mode":"random_last"},"path":["accuracy"]}]
+}

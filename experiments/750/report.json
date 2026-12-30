@@ -1,0 +1,1 @@
+{"title":"Can 16 pixels tell us where the ink is?","date":"29 Dec 2026","summary":"Grouping predictions helped more than pooling on handwritten digits. Direct similarity was competitive.","metric":"Fraction beating Pool","preview":[{"label":"Squared error","where":{},"path":["win",0]},{"label":"Missed ink","where":{},"path":["win",1]}],"data":{"stats":"estimates.json"}}

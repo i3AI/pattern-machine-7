@@ -1,0 +1,7 @@
+{
+"title":"Can a network express uncertainty when a picture is missing?",
+"date":"27 Dec 2026",
+"summary":"Two pictures show how far a toy cart moved. One picture leaves four distances equally possible. We tested whether a single neural network could make a precise prediction in the first case and give each possibility a fair chance in the second.",
+"metric":"Both pictures · correct predictions",
+"preview":[{"label":"Two decimal numbers","where":{"mode":"continuous"},"path":["visible","accuracy"]},{"label":"Two bits","where":{"mode":"two"},"path":["visible","accuracy"]},{"label":"Three bits","where":{"mode":"three"},"path":["visible","accuracy"]}]
+}

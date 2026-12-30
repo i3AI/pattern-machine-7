@@ -1,0 +1,41 @@
+{
+  "title": "Does a better training score mean better predictions?",
+  "date": "28 Dec 2026",
+  "summary": "In 20 worlds with 40% random outcomes, the learner\u2019s groups scored better during training. Groups based on actual places predicted fresh outcomes better in every one.",
+  "metric": "Probability assigned to a typical outcome \u00b7 geometric mean",
+  "preview": [
+    {
+      "label": "Learned groups",
+      "path": [
+        "a40",
+        "points",
+        0,
+        "scores",
+        "learned",
+        "typical"
+      ]
+    },
+    {
+      "label": "True places",
+      "path": [
+        "a40",
+        "points",
+        0,
+        "scores",
+        "place",
+        "typical"
+      ]
+    },
+    {
+      "label": "Separate pictures",
+      "path": [
+        "a40",
+        "points",
+        0,
+        "scores",
+        "raw",
+        "typical"
+      ]
+    }
+  ]
+}

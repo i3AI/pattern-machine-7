@@ -1,0 +1,1 @@
+{"title":"Can imagining a switch flip help answer a new question?","date":"28 Dec 2026","summary":"Single-switch forecasts helped on new questions. They required 30 bits to describe nine switches.","metric":"Squared error across all questions","preview":[{"label":"Single flips","path":["flip"]},{"label":"Current","path":["current"]},{"label":"Random changes","path":["random"]}]}

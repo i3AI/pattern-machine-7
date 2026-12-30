@@ -1,0 +1,1 @@
+Invalid implementation. The inherited fixed limit prevented all post-capacity admissions including in Open. No merge or deletion occurred. These files are archival copies of the initial run. The corrected implementation uses a versioned Consolidate with the configured scratch capacity. No change to hypotheses, criteria, streams or seeds.

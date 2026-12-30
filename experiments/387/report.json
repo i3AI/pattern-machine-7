@@ -1,0 +1,1 @@
+{"title":"Can eight devices discover which signals belong together?","date":"28 Dec 2026","summary":"The learner selected useful pairs more often than chance on average, but passed the full test in only 11 runs.","metric":"Runs meeting requirements","preview":[{"label":"Selection and retention","path":["passes"]},{"label":"Advantage over random pairs","path":["beats"]}]}

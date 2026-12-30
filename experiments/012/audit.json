@@ -1,0 +1,102 @@
+[
+  {
+    "seed": 200,
+    "original": 0.7708333333333334,
+    "masked": 0.5
+  },
+  {
+    "seed": 201,
+    "original": 0.7734375,
+    "masked": 0.5
+  },
+  {
+    "seed": 202,
+    "original": 0.8671875,
+    "masked": 0.5
+  },
+  {
+    "seed": 203,
+    "original": 0.7083333333333334,
+    "masked": 0.5
+  },
+  {
+    "seed": 204,
+    "original": 0.8046875,
+    "masked": 0.5
+  },
+  {
+    "seed": 205,
+    "original": 0.5885416666666666,
+    "masked": 0.5
+  },
+  {
+    "seed": 206,
+    "original": 0.6588541666666666,
+    "masked": 0.5
+  },
+  {
+    "seed": 207,
+    "original": 0.7239583333333334,
+    "masked": 0.5
+  },
+  {
+    "seed": 208,
+    "original": 0.6510416666666666,
+    "masked": 0.5
+  },
+  {
+    "seed": 209,
+    "original": 0.765625,
+    "masked": 0.5
+  },
+  {
+    "seed": 210,
+    "original": 0.8020833333333334,
+    "masked": 0.5
+  },
+  {
+    "seed": 211,
+    "original": 0.8098958333333334,
+    "masked": 0.5
+  },
+  {
+    "seed": 212,
+    "original": 0.6380208333333334,
+    "masked": 0.5
+  },
+  {
+    "seed": 213,
+    "original": 0.6510416666666666,
+    "masked": 0.5
+  },
+  {
+    "seed": 214,
+    "original": 0.8723958333333334,
+    "masked": 0.5
+  },
+  {
+    "seed": 215,
+    "original": 0.6380208333333334,
+    "masked": 0.5
+  },
+  {
+    "seed": 216,
+    "original": 0.6979166666666666,
+    "masked": 0.5
+  },
+  {
+    "seed": 217,
+    "original": 0.7578125,
+    "masked": 0.5
+  },
+  {
+    "seed": 218,
+    "original": 0.7552083333333334,
+    "masked": 0.5
+  },
+  {
+    "seed": 219,
+    "original": 0.7630208333333334,
+    "masked": 0.5
+  }
+]

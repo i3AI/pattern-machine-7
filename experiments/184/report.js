@@ -1,0 +1,11 @@
+const $=id=>document.getElementById(id)
+function options(id,a){$(id).innerHTML=a.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');$(id).value='0'}
+const table=(head,body)=>'<div class="scroll"><table><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table></div>';
+options('seed',DATA.rows.map(r=>r.seed));options('state',[0,1,2,3]);options('item',[0,1,2])
+const f=x=>x.toFixed(5),name=k=>k[0].toUpperCase()+k.slice(1),keys=Object.keys(DATA.rows[0].models)
+function draw(){
+let r=DATA.rows[$('seed').value],j=+$('state').value,i=+$('item').value,h=+$('h').value,c=r.codes.standard[j][i],u=r.models.standard.steps[h-1]
+$('demo').innerHTML='<p>Goal · '+(r.sign>0?'maximize':'minimize')+' channel '+r.channel+' · first Standard code '+c+' · '+h+' presses left. Bars show the number of groups Standard uses for one through six presses. Gold indicates the selected horizon.</p><svg viewBox="0 0 555 140" width="100%">'+r.models.standard.steps.map((t,b)=>'<rect x="'+(15+b*90)+'" y="'+(130-100*t.groups/r.models.standard.steps[0].groups)+'" width="68" height="'+100*t.groups/r.models.standard.steps[0].groups+'" fill="'+(h===b+1?'#d89000':'#00776f')+'"/><text x="'+(35+b*90)+'" y="'+(124-100*t.groups/r.models.standard.steps[0].groups)+'">'+t.groups+'</text>').join('')+'</svg>'+table(['Model','Group','Button values','Press','True mean return'],keys.map(k=>{let s=r.models[k].steps[h-1],g=s.mapping[r.codes[k][j][i]];return [name(k),g,s.q[g].map(f).join(', '),s.press[j][i],f(s.actual[j])]}))+'<details><summary>Current input and regression examples at this level</summary><p>Fresh reading · '+r.inputs[j][i].map(f).join(' ')+'</p>'+['original','standard','repair','original8','standard8'].map(k=>'<h4>'+name(k)+'</h4>'+table(['Button','Input','Forecast','Observed next'],r.models[k].steps[h-1].examples.map((e,b)=>[b,...[e.input,e.forecast,e.next].map(v=>v.map(f).join(' '))]))).join('')+'</details>'
+}
+$('stats').innerHTML=table(['Method','Regret 1','Regret 2','Regret 4','Regret 6','Actions'],keys.map(k=>[name(k),...[0,1,3,5,6].map(i=>{let v=DATA.rows.reduce((s,r)=>s+(i===6?r.models[k].actions:r.models[k].steps[i].regret),0)/20;return i===6?v.toFixed(1):f(v)})]))
+$('h').value='6';for(let id of ['seed','state','item'])$(id).onchange=draw;$('h').oninput=draw;draw()

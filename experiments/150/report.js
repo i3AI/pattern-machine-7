@@ -1,0 +1,12 @@
+const $=id=>document.getElementById(id)
+function options(id,a){$(id).innerHTML=a.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');$(id).value='0'}
+const table=(head,body)=>'<div class="scroll"><table><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table></div>';
+options('seed',DATA.rows.map(r=>r.seed));options('key',Array.from({length:16},(_,i)=>i));$('time').value='45';$('item').value='0';
+const names={standard:'Standard',fast:'Fast',whole:'Whole',refit:'Refit',full:'Full'},color=x=>'hsl('+(x*137%360)+',60%,'+(35+x%3*15)+'%)';
+function draw(){
+const n=$('world').value,r=DATA.rows[$('seed').value][n],t=+$('time').value,d=r.checks[t],i=+$('item').value,j=+$('key').value,q=r.sample[i],p=d.truth[i],src=m=>m.how==='fresh'?'Fresh':m.source?m.how+' '+m.source:'Uniform';
+$('demo').innerHTML='<svg viewBox="0 0 640 298" width="100%"><rect x="471" y="28" width="167" height="115" fill="#ccd5db" opacity=".4"/>'+['full','whole','fast'].map((k,b)=>{let c=['#00776f','#c25120','#7151a4'][b];return '<text x="'+(70+140*b)+'" y="18" fill="'+c+'">'+names[k]+'</text><polyline fill="none" stroke="'+c+'" stroke-width="2" points="'+r.checks.map((v,a)=>(9+10.5*a)+','+(140-144*v.models[k].tv)).join(' ')+'"/>'}).join('')+'<path d="M'+(9+t*10.5)+' 30v114" stroke="black"/>'+[r.frames[d.time],r.frames[d.time+1],q].map((row,h)=>row.map((x,z)=>'<rect x="'+z*640/row.length+'" y="'+[157,189,239][h]+'" width="'+640/row.length+'" height="30" fill="'+color(x)+'"/>').join('')).join('')+'</svg><p>After '+d.time+' updates · test patch '+q.join(' → ')+' · current frame error for Full '+d.models.full.live.toFixed(4)+'.</p>'+table(['Method','Source','Input groups','Output group','Chance of '+j,'Truth'],Object.entries(names).map(([a,l])=>{let m=d.models[a];return [l,src(m),q.map(x=>m.groups[x]).join(' '),m.upper[i],m.outputs[i][j].toFixed(4),p[j].toFixed(4)]}))+'<details><summary>All output probabilities</summary>'+table(['Method',...p.map((_,x)=>x)],[['Truth',...p.map(x=>x.toFixed(3))],...Object.entries(names).map(([a,l])=>[l,...d.models[a].outputs[i].map(x=>x.toFixed(3))])])+'</details>';
+$('stats').innerHTML=table(['Method','At return','Early','Final'],Object.entries(names).map(([a,l])=>[l,...[44,-1,59].map(b=>(DATA.rows.reduce((s,x)=>s+(b<0?x[n].early[a]:x[n].checks[b].models[a].tv),0)/DATA.rows.length).toFixed(5))]));
+}
+for(let id of ['world','seed','key'])$(id).onchange=draw;
+for(let id of ['item','time'])$(id).oninput=draw;draw();

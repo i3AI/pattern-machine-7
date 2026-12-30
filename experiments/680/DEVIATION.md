@@ -1,0 +1,1 @@
+Independent audit rejected the initial 12-tick recent sum at the direct time-index check. That run is under invalid_recent. Corrected only the cumulative sum indices so the delayed setting uses offsets 9–20 inclusive. The prompt condition stays identical. The initial array indexing launch error occurred before any scores existed.

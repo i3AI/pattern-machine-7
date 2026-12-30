@@ -1,0 +1,31 @@
+{
+  "title": "Can a neural network predict how far a cart will move when its surface pattern changes?",
+  "date": "27 Dec 2026",
+  "summary": "Imagine a toy cart on a numbered track. You watch it move once. If someone returns it to the starting line and pushes twice as hard, where will it stop? We tested whether a neural network could answer that question for carts painted with patterns it had never encountered.",
+  "data": {
+    "models": "models.json"
+  },
+  "metric": "Correct predictions on new paint patterns",
+  "preview": [
+    {
+      "label": "Two decimal numbers",
+      "where": {
+        "binary": false
+      },
+      "path": [
+        "new",
+        "accuracy"
+      ]
+    },
+    {
+      "label": "Two yes/no answers",
+      "where": {
+        "binary": true
+      },
+      "path": [
+        "new",
+        "accuracy"
+      ]
+    }
+  ]
+}

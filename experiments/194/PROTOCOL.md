@@ -1,0 +1,6 @@
+# 194 · Ask for examples using the two maps
+
+GUIDE §§3–7,11. Keep 193's acquisition and anonymous task distribution with 256 random goals per run, fresh seeds 9600–9619. The learner gets a menu of twelve unlabeled fresh readings, one per physical situation in random order. It can request the reward on eight at no travel cost. Use actual learned codes for grouping and random tie order shared across methods. No goal feedback until a query. No goal type given.
+
+Compare Random, Cover (always choose from least sampled available coarse group), Repeat (finish each group before starting another), and Probe (complete groups until the first contradiction then sample randomly). Fixed Fine asks randomly and never pools. Use 193 Hard for all others. Include equal-evidence ties going to Fine. Same detailed planning, fresh readings and six-step regret as 193. Test rewards on the four unseen situations and record undetected exact rules. Sampling uses at most twelve candidates and eight rounds, counts as 193. Require ≥.005 mean regret reduction against Random and Fine in ≥16 runs for a deliberate policy to replace random sampling. Otherwise close this direction. Distinguish detecting a contradiction from actually improving decisions. Next priority is whether evidence can revise a map missing the relevant distinction.
+

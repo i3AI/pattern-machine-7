@@ -1,0 +1,11 @@
+const $=id=>document.getElementById(id)
+function options(id,a){$(id).innerHTML=a.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');$(id).value='0'}
+const table=(head,body)=>'<div class="scroll"><table><tr>'+head.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+body.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table></div>';
+const R=DATA.rows,W=['ring','stock','register','dial'],f=x=>x.toFixed(5),pair=x=>x.map(f).join(' / ')
+options('world',W);options('item',R.map(x=>x.seed));options('step',[1,2,3,4])
+function draw(){
+let w=W[+$('world').value],r=R[+$('item').value][w],i=+$('step').value,a=r.a[i],M=Object.entries(r.models),avg=(k,fn)=>R.reduce((s,x)=>s+fn(x[w].models[k]),0)/R.length
+$('demo').innerHTML='<p>Displayed names '+r.obs[i].join(', ')+'. Recorded button '+('AB'[a])+'. True name '+r.state[i]+', next name '+r.next[i]+'. Bars show probability given to that next name. Button choices below use a new reward list.</p><svg width="100%" viewBox="0 0 590 232">'+M.map(([k,m],j)=>'<text x="3" y="'+(j*32+22)+'">'+k+'</text><rect x="100" y="'+(j*32+4)+'" height="23" width="'+(390*m.pred[i][a][r.next[i]])+'" fill="#55b999"/><text x="500" y="'+(j*32+22)+'">'+f(m.pred[i][a][r.next[i]])+'</text>').join('')+'</svg>'+table(['Model','Beliefs in display order','Reward A / B','Pick','Actual A / B'],M.map(([k,m])=>[k,m.belief[i].map(f).join(' · '),pair(m.values[i]),m.values[i][1]>m.values[i][0]?'B':'A',pair(r.true[i])]))+'<details><summary>Reward and both button forecasts by possible next name</summary>'+table(['Name','Reward',...M.map(x=>x[0])],r.goal.map((x,j)=>[j,x,...M.map(([k,m])=>pair(m.pred[i].map(v=>v[j])))]))+'</details>'
+$('stats').innerHTML=table(['Method','Forecast loss','Lost reward','Identification','Confidence','Accuracy','Calibration error'],M.map(([k,m])=>[k,...['loss','regret','current','confidence','accuracy','cal'].map(v=>f(avg(k,x=>x[v])))]))+'<details><summary>Forecast loss before updates by practice block of 4,096 presses</summary>'+table(['Method',1,2,3,4,5,6,7,8],M.filter(([k,m])=>m.practice.length).map(([k,m])=>[k,...m.practice.map((_,j)=>f(avg(k,x=>x.practice[j])))]))+'</details>'
+}
+for(let id of ['world','item','step'])$(id).onchange=draw;draw()

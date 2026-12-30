@@ -1,0 +1,1 @@
+First run excluded. At +8 the ridge innovation used issuance weights rather than update-time weights. Independent batch verification caught the discrepancy. Keep issued predictions for responsibility only.

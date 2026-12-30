@@ -1,0 +1,26 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# Release bundles
+/releases/*.zip
+
+# Raw experiment outputs and compressed archives
+/experiments/**/*.npy
+/experiments/**/*.npz
+/experiments/**/*.json.gz
+
+# Keep report definitions, summary statistics and text corpus metadata.
+/experiments/**/*.json
+!/experiments/*/report.json
+!/experiments/**/estimates.json
+!/experiments/*/first_estimates.json
+!/experiments/223/lengths.json
+!/experiments/012/audit.json
+!/experiments/163/timings.json
+
+# Keep review summaries alongside the review code.
+/reviews/**/results.json
+
+# GitHub Pages staging directory
+/_site/

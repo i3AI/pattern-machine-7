@@ -1,0 +1,1 @@
+{"title":"Can one set of sensors serve two devices without disrupting the first?","date":"28 Dec 2026","summary":"Two different one-number messages worked in all 20 runs. Sending both numbers to everyone worked equally well.","metric":"Fraction of runs","preview":[{"label":"Both devices passed","path":["passes"]},{"label":"Beat both common scalar rules","path":["beats"]}]}
