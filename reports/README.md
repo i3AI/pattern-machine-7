@@ -1,6 +1,16 @@
 # PM7 reports
 
-Open ../index.html directly in a browser. No server, storage or network access is required for the interactive figures.
+Open the [published notebook](https://i3ai.github.io/pattern-machine-7/) or open ../index.html directly in a browser. For offline use, clone with Git LFS installed. Run `git lfs pull` if a large report contains only a pointer. The offline figures use the data embedded in each page.
+
+## Publishing
+
+Pushing to `main` runs the GitHub Pages workflow. Commit the index, each finished report, its source files and its summary statistics together. Use Git LFS for HTML files over 100 MiB. Raw run outputs and release archives stay local.
+
+The workflow builds a separate static site in `_site`. It embeds small datasets, compresses the largest ones and loads other plot data from the public repository at the deployed commit. Use **Report data (JSON)** to download the data displayed in a report. Some reports display a subset of the original results. The site replaces archive links with links to experiment source.
+
+## Rebuilding offline reports
+
+The report builder needs the original local result files. A fresh clone includes the finished reports. Regenerate or restore the raw files before rebuilding the reports or following their offline links to raw results and release archives.
 
 Build from the repository root using Python 3 with Markdown 3.7 installed.
 
